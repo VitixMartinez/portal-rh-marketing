@@ -56,7 +56,7 @@ ul.check{list-style:none;margin-top:22px}ul.check li{padding:9px 0;border-bottom
 .mod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
 .mod:nth-child(even) .txt{order:2}
 .mod h3{font-size:34px;margin:10px 0 14px;line-height:1.1}
-.cardimg{width:100%;height:200px;object-fit:cover;display:block}.cardin{padding:22px}
+.cardimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 25%;display:block}.cardin{padding:22px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--ink)}
 .plan{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
 .plan:last-child{border-right:0}
@@ -70,6 +70,37 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 .fine{margin-top:50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .fine a{text-decoration:none;margin-left:18px}
 @media(max-width:900px){.hero,.calc,.two,.mod{grid-template-columns:1fr}.mod:nth-child(even) .txt{order:0}.hero h1,.ph1{font-size:40px}h2{font-size:32px}.grid3{grid-template-columns:1fr}nav .links{display:none}.plan{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+/* ── Tema D: azul Portal RH, sin estilo de revista ── */
+:root{--ink:#0F2A6B;--azul:#1E4FD8;--muted:#5C6470;--line:#E6E8EC;--soft:#F5F7FB}
+body{color:#1B1F24}
+.serif{font-family:inherit;font-weight:800;letter-spacing:-.01em;color:#0F2A6B}
+.btn{background:var(--azul);border-radius:8px}
+.btn.ghost{background:#fff;color:#0F2A6B;border:1px solid var(--line)}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--azul)}
+.hero h1,.ph1{font-size:44px;line-height:1.12}
+h2{font-size:32px;line-height:1.2}
+.result{background:#0F2A6B}
+.grid3{border-top-color:var(--line)}
+.logo{color:#0F2A6B}
+nav .links a.on{color:var(--azul)}
+.plan .pr{font-size:40px}
+.heroD{padding:56px 0 0;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.heroD h1{font-size:46px;line-height:1.12;max-width:760px}
+.heroD .sub{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 26px}
+.pantalla{margin-top:40px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 40px -20px rgba(15,42,107,.35);background:#fff}
+.pantalla img,.captura img{display:block;width:100%}
+.bloque{padding:80px 0;border-top:1px solid var(--line)}.bloque.soft{background:var(--soft)}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}.fila.inv{grid-template-columns:7fr 5fr}.fila.inv .texto{order:2}
+.texto p{color:var(--muted);font-size:17px;margin-bottom:14px}.texto ul{margin:6px 0 0 18px;font-size:15.5px}.texto li{margin:6px 0}
+.captura{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -25px rgba(15,42,107,.35);background:#fff}
+.nota{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.franjaD{background:#0F2A6B;color:#fff;padding:70px 0}.franjaD .texto p{color:#C9D5F5}
+.carrusel{position:relative;aspect-ratio:1.6/1}
+.tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
+@media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
 </style>
 </head>
 <body>
@@ -79,88 +110,81 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
   <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
 </nav></div>
-<div class="wrap"><div class="hero">
-  <div>
-    <span class="eyebrow"><span data-es="Recursos humanos · Flotilla" data-en="Human resources · Fleet">Recursos humanos · Flotilla</span></span>
-    <h1 class="serif"><span data-es="Tu equipo, sin papeles ni mensajes perdidos." data-en="Your team, without paperwork or lost messages.">Tu equipo, sin papeles ni mensajes perdidos.</span></h1>
-    <p><span data-es="Asistencia, vacaciones, nómina, documentos y vehículos en un solo lugar. Pruébalo aquí — es el sistema real, en miniatura." data-en="Attendance, time off, payroll, documents and vehicles in one place. Try it here — it’s the real system, in miniature.">Asistencia, vacaciones, nómina, documentos y vehículos en un solo lugar. Pruébalo aquí — es el sistema real, en miniatura.</span></p>
-    <div class="cta"><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20quiero%20una%20demo%20de%20Portal%20RH" target="_blank" rel="noopener"><span data-es="Hablar por WhatsApp" data-en="Chat on WhatsApp">Hablar por WhatsApp</span></a>
-    <a class="btn ghost" href="#calc"><span data-es="Calcular mi ahorro" data-en="Calculate my savings">Calcular mi ahorro</span></a></div>
-  </div>
-  <div class="demo">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <div class="tabs"><button class="on" data-t="a"><span data-es="Asistencia" data-en="Attendance">Asistencia</span></button><button data-t="v"><span data-es="Vacaciones" data-en="Time off">Vacaciones</span></button><button data-t="f"><span data-es="Flotilla" data-en="Fleet">Flotilla</span></button></div>
-    <div class="pane on" id="p-a">
-      <div class="eyebrow"><span data-es="Hoy" data-en="Today">Hoy</span> · <span id="fecha"></span></div>
-      <div class="clock serif" id="reloj">--:--:--</div>
-      <button class="btn" id="marcar" style="margin:14px 0 18px"></button>
-      <div id="log"></div>
-      <p class="hint"><span data-es="Haz clic: registra la hora real del sistema, igual que en Portal RH." data-en="Click it: it records the real system time, just like Portal RH.">Haz clic: registra la hora real del sistema, igual que en Portal RH.</span></p>
-    </div>
-    <div class="pane" id="p-v">
-      <div class="row"><span><span data-es="Días disponibles" data-en="Days available">Días disponibles</span></span><b id="dias">14</b></div>
-      <div class="row"><span><span data-es="Solicitud 3 días · próxima semana" data-en="3-day request · next week">Solicitud 3 días · próxima semana</span></span><span class="pill" id="estado"></span></div>
-      <button class="btn" id="pedir" style="margin-top:18px"><span data-es="Solicitar vacaciones" data-en="Request time off">Solicitar vacaciones</span></button>
-      <p class="hint"><span data-es="El supervisor recibe la notificación y aprueba desde su celular." data-en="The supervisor gets notified and approves from their phone.">El supervisor recibe la notificación y aprueba desde su celular.</span></p>
-    </div>
-    <div class="pane" id="p-f">
-      <div class="eyebrow" style="margin-bottom:8px">Toyota Hilux · A123456</div>
-      <div class="row"><span><span data-es="Conductor asignado" data-en="Assigned driver">Conductor asignado</span></span><b>Carlos Pérez</b></div><div class="row"><span><span data-es="Kilometraje" data-en="Mileage">Kilometraje</span></span><b>84,320 km</b></div><div class="row"><span><span data-es="Cambio de aceite" data-en="Oil change">Cambio de aceite</span></span><span class="pill warn"><span data-es="En 480 km" data-en="In 480 km">En 480 km</span></span></div><div class="row"><span><span data-es="Seguro / marbete" data-en="Insurance / registration">Seguro / marbete</span></span><span class="pill ok"><span data-es="Al día" data-en="Up to date">Al día</span></span></div><div class="row"><span><span data-es="Último incidente" data-en="Last incident">Último incidente</span></span><span class="pill"><span data-es="Rayón puerta · con fotos" data-en="Door scratch · with photos">Rayón puerta · con fotos</span></span></div>
-      <p class="hint"><span data-es="Historial, fotos y mantenimiento de cada vehículo." data-en="History, photos and maintenance for every vehicle.">Historial, fotos y mantenimiento de cada vehículo.</span></p>
-    </div>
-  </div>
-</div></div>
+<section class="heroD"><div class="wrap">
+  <h1 class="serif"><span data-es="Recursos humanos simples, para empresas de cualquier tamaño." data-en="Simple HR software for companies of any size.">Recursos humanos simples, para empresas de cualquier tamaño.</span></h1>
+  <p class="sub"><span data-es="Empleados, nómina, vacaciones, asistencia y reclutamiento en un solo lugar. Lo usas desde la computadora y tus empleados desde el celular." data-en="Employees, payroll, time off, attendance and recruiting in one place. You use it on your computer; your team uses it on their phone.">Empleados, nómina, vacaciones, asistencia y reclutamiento en un solo lugar. Lo usas desde la computadora y tus empleados desde el celular.</span></p>
+  <div class="cta"><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20quiero%20ver%20Portal%20RH" target="_blank" rel="noopener"><span data-es="Escríbenos por WhatsApp" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span></a><a class="btn ghost" href="#calc"><span data-es="Calcular mi ahorro" data-en="Calculate my savings">Calcular mi ahorro</span></a></div>
+  <p class="hint" style="font-size:13px"><span data-es="Te lo enseñamos en una llamada de 20 minutos. Sin contrato de permanencia." data-en="We’ll show you in a 20-minute call. No lock-in contract.">Te lo enseñamos en una llamada de 20 minutos. Sin contrato de permanencia.</span></p>
+  <div class="pantalla"><img src="images/app/inicio.jpg" alt="Portal RH"></div>
+</div></section>
 
-<section><div class="wrap">
-  <span class="eyebrow"><span data-es="Lo que cambia en tu empresa" data-en="What changes in your company">Lo que cambia en tu empresa</span></span>
-  <h2 class="serif"><span data-es="Menos hojas de Excel. Menos “¿me aprobaste?”. Menos llamadas al chofer." data-en="Fewer spreadsheets. Fewer “did you approve it?”. Fewer calls to the driver.">Menos hojas de Excel. Menos “¿me aprobaste?”. Menos llamadas al chofer.</span></h2>
-  <div class="grid3">
-    <div><span class="num">01</span><h3><span data-es="Asistencia honesta" data-en="Honest attendance">Asistencia honesta</span></h3><p><span data-es="Cada marcación guarda la hora que declara el empleado y la hora real del sistema. Reportes en Excel y PDF con tu logo." data-en="Every punch stores the time the employee declares and the real system time. Excel and PDF reports with your logo.">Cada marcación guarda la hora que declara el empleado y la hora real del sistema. Reportes en Excel y PDF con tu logo.</span></p></div>
-    <div><span class="num">02</span><h3><span data-es="Todo el ciclo del empleado" data-en="The full employee lifecycle">Todo el ciclo del empleado</span></h3><p><span data-es="Reclutamiento, contratación, vacaciones, entrenamientos y documentos — sin perder nada en el correo." data-en="Recruiting, hiring, time off, training and documents — nothing lost in email.">Reclutamiento, contratación, vacaciones, entrenamientos y documentos — sin perder nada en el correo.</span></p></div>
-    <div><span class="num">03</span><h3><span data-es="Flotilla bajo control" data-en="Fleet under control">Flotilla bajo control</span></h3><p><span data-es="Conductores, mantenimiento, documentos e incidentes de cada vehículo, desde la misma cuenta." data-en="Drivers, maintenance, documents and incidents for every vehicle, from the same account.">Conductores, mantenimiento, documentos e incidentes de cada vehículo, desde la misma cuenta.</span></p></div>
+<section class="bloque"><div class="wrap fila">
+  <div class="texto">
+    <h2 class="serif"><span data-es="Cada empresa lo ve como suyo" data-en="Every company sees it as its own">Cada empresa lo ve como suyo</span></h2>
+    <p><span data-es="El portal toma el logo y los colores de cada cliente: la pantalla de entrada, el menú, los botones y los reportes. Y cada empresa tiene su propia dirección: tuempresa.portal-hr.com." data-en="The portal takes each client’s logo and colors: the sign-in page, menu, buttons and reports. And each company gets its own address: yourcompany.portal-hr.com.">El portal toma el logo y los colores de cada cliente: la pantalla de entrada, el menú, los botones y los reportes. Y cada empresa tiene su propia dirección: tuempresa.portal-hr.com.</span></p>
+    <div class="dots" id="dots"></div>
   </div>
+  <div class="carrusel" id="carrusel">
+    <figure class="tarjeta on"><div class="captura"><img src="images/app/tarjeta-login.jpg" alt=""></div><figcaption><b>Verdemar Alimentos</b> · <span data-es="pantalla de entrada" data-en="sign-in page">pantalla de entrada</span></figcaption></figure>
+    <figure class="tarjeta"><div class="captura"><img src="images/app/tarjeta-asistencia.jpg" alt=""></div><figcaption><b>Logística del Caribe</b> · <span data-es="marcar asistencia" data-en="clock in">marcar asistencia</span></figcaption></figure>
+    <figure class="tarjeta"><div class="captura"><img src="images/app/tarjeta-vacante.jpg" alt=""></div><figcaption><b>Constructora Altamira</b> · <span data-es="nueva vacante con IA" data-en="new job post with AI">nueva vacante con IA</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bloque soft"><div class="wrap fila">
+  <div class="texto"><h2 class="serif"><span data-es="Tu personal, ordenado" data-en="Your team, organized">Tu personal, ordenado</span></h2><p><span data-es="Cada empleado con su ficha: puesto, salario, fecha de ingreso, contrato y documentos. Lo encuentras en segundos y lo exportas a Excel cuando lo necesites." data-en="Every employee with their file: position, salary, start date, contract and documents. Find anyone in seconds and export to Excel when you need it.">Cada empleado con su ficha: puesto, salario, fecha de ingreso, contrato y documentos. Lo encuentras en segundos y lo exportas a Excel cuando lo necesites.</span></p><ul><li><span data-es="Importa tu lista de empleados desde Excel" data-en="Import your employee list from Excel">Importa tu lista de empleados desde Excel</span></li><li><span data-es="Organigrama y departamentos" data-en="Org chart and departments">Organigrama y departamentos</span></li><li><span data-es="Cada empleado tiene su propio portal" data-en="Every employee gets their own portal">Cada empleado tiene su propio portal</span></li></ul></div>
+  <div><div class="captura"><img src="images/app/empleados.jpg" alt="" loading="lazy"></div><p class="nota"><span data-es="Pantalla real del sistema. Los nombres son de ejemplo." data-en="Real screen from the system. Names are examples.">Pantalla real del sistema. Los nombres son de ejemplo.</span></p></div>
+</div></section>
+<section class="bloque"><div class="wrap fila inv">
+  <div class="texto"><h2 class="serif"><span data-es="Recluta sin perder candidatos en el correo" data-en="Hire without losing candidates in your inbox">Recluta sin perder candidatos en el correo</span></h2><p><span data-es="Publicas la vacante, compartes el enlace por WhatsApp o redes, y todas las aplicaciones llegan aquí con su CV." data-en="Post the job, share the link on WhatsApp or social media, and every application lands here with its résumé.">Publicas la vacante, compartes el enlace por WhatsApp o redes, y todas las aplicaciones llegan aquí con su CV.</span></p><ul><li><span data-es="La IA te ayuda a escribir la vacante" data-en="AI helps you write the job post">La IA te ayuda a escribir la vacante</span></li><li><span data-es="HireRank ordena a los candidatos según el puesto" data-en="HireRank ranks candidates for the role">HireRank ordena a los candidatos según el puesto</span></li><li><span data-es="Invitas a entrevista o respondes a todos con un clic" data-en="Invite to interview or reply to everyone in one click">Invitas a entrevista o respondes a todos con un clic</span></li><li><span data-es="Verificación de antecedentes con autorización del candidato" data-en="Background checks with the candidate’s consent">Verificación de antecedentes con autorización del candidato</span></li></ul></div>
+  <div><div class="captura"><img src="images/app/reclutamiento.jpg" alt="" loading="lazy"></div></div>
+</div></section>
+<section class="bloque soft"><div class="wrap fila">
+  <div class="texto"><h2 class="serif"><span data-es="La asistencia, sin hojas de firma" data-en="Attendance without sign-in sheets">La asistencia, sin hojas de firma</span></h2><p><span data-es="Tus empleados marcan desde el celular. Ves quién llegó, quién falta y las tardanzas del día, y si alguien corrige una hora queda registrada la real." data-en="Your team clocks in from their phone. See who arrived, who’s missing and who was late, and if someone edits a time, the real one is kept.">Tus empleados marcan desde el celular. Ves quién llegó, quién falta y las tardanzas del día, y si alguien corrige una hora queda registrada la real.</span></p><ul><li><span data-es="Importa las marcaciones de tu reloj" data-en="Import punches from your time clock">Importa las marcaciones de tu reloj</span></li><li><span data-es="Reporte en Excel y PDF con tu logo" data-en="Excel and PDF report with your logo">Reporte en Excel y PDF con tu logo</span></li><li><span data-es="Almuerzo manual o automático" data-en="Manual or automatic lunch break">Almuerzo manual o automático</span></li></ul></div>
+  <div><div class="captura"><img src="images/app/asistencia.jpg" alt="" loading="lazy"></div></div>
+</div></section>
+
+<section class="bloque"><div class="wrap">
+  <h2 class="serif"><span data-es="Y todo lo demás que hoy haces en papel" data-en="And everything else you still do on paper">Y todo lo demás que hoy haces en papel</span></h2>
+  <p class="lead"><span data-es="Activa solo lo que tu empresa necesita. Todo comparte la misma lista de empleados." data-en="Turn on only what you need. Everything shares the same employee list.">Activa solo lo que tu empresa necesita. Todo comparte la misma lista de empleados.</span></p>
+  <div class="chips"><span><span data-es="Nómina semanal, quincenal o mensual" data-en="Weekly, bi-weekly or monthly payroll">Nómina semanal, quincenal o mensual</span></span><span><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></span><span><span data-es="Entrenamientos con evaluación" data-en="Training with assessments">Entrenamientos con evaluación</span></span><span><span data-es="Evaluación de desempeño" data-en="Performance reviews">Evaluación de desempeño</span></span><span><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></span><span><span data-es="Terminaciones" data-en="Terminations">Terminaciones</span></span><span><span data-es="Comunicados al personal" data-en="Company announcements">Comunicados al personal</span></span><span><span data-es="Documentos del empleado" data-en="Employee documents">Documentos del empleado</span></span></div>
   <div class="cta"><a class="btn ghost" href="/soluciones.html"><span data-es="Ver todos los módulos" data-en="See all modules">Ver todos los módulos</span></a></div>
 </div></section>
 
-<section id="calc"><div class="wrap">
-  <span class="eyebrow"><span data-es="Calculadora" data-en="Calculator">Calculadora</span></span>
+<section class="franjaD"><div class="wrap fila inv">
+  <div class="texto">
+    <h2 class="serif" style="color:#fff"><span data-es="¿Tienes vehículos o choferes?" data-en="Do you have vehicles or drivers?">¿Tienes vehículos o choferes?</span></h2>
+    <p><span data-es="Portal Fleet lleva el historial de cada unidad: quién la usa, kilometraje, mantenimiento, seguro e incidentes. Te avisa cuando algo está por vencer." data-en="Portal Fleet keeps each unit’s history: who uses it, mileage, maintenance, insurance and incidents. It alerts you before anything expires.">Portal Fleet lleva el historial de cada unidad: quién la usa, kilometraje, mantenimiento, seguro e incidentes. Te avisa cuando algo está por vencer.</span></p>
+    <a class="btn ghost" href="/flotilla/" style="margin-top:8px"><span data-es="Conocer Portal Fleet" data-en="Explore Portal Fleet">Conocer Portal Fleet</span></a>
+  </div>
+  <div class="captura"><img src="images/app/flotilla.jpg" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="bloque soft" id="calc"><div class="wrap">
   <h2 class="serif"><span data-es="¿Cuánto tiempo pierde tu equipo de RH cada mes?" data-en="How much time does your HR team lose every month?">¿Cuánto tiempo pierde tu equipo de RH cada mes?</span></h2>
   <div class="calc">
     <div>
       <label><span data-es="Empleados" data-en="Employees">Empleados</span> <span id="vEmp">50</span></label><input type="range" id="emp" min="5" max="500" value="50">
       <label><span data-es="Solicitudes por empleado al mes" data-en="Requests per employee per month">Solicitudes por empleado al mes</span> <span id="vSol">3</span></label><input type="range" id="sol" min="1" max="10" value="3">
       <label><span data-es="Minutos que toma cada una a mano" data-en="Minutes each one takes by hand">Minutos que toma cada una a mano</span> <span id="vMin">15</span></label><input type="range" id="min" min="5" max="45" value="15">
-      <label><span data-es="Costo por hora de RH (RD$)" data-en="HR cost per hour (RD$)">Costo por hora de RH (RD$)</span> <span id="vCos">400</span></label><input type="range" id="cos" min="150" max="1500" step="50" value="400">
+      <label><span data-es="Costo por hora de RH" data-en="HR cost per hour">Costo por hora de RH</span> <span><select id="mon" style="font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 4px;margin-right:6px"><option value="RD$">RD$</option><option value="US$">US$</option></select><span id="vCos">400</span></span></label><input type="range" id="cos" min="150" max="1500" step="50" value="400">
       <p class="hint"><span data-es="Estimado con tus datos. Supone que el sistema elimina ~70% del trabajo manual." data-en="Estimate based on your numbers. Assumes the system removes ~70% of the manual work.">Estimado con tus datos. Supone que el sistema elimina ~70% del trabajo manual.</span></p>
     </div>
     <div class="result">
       <small><span data-es="Horas que recuperas al mes" data-en="Hours you get back each month">Horas que recuperas al mes</span></small>
-      <div class="big serif" id="horas">0</div>
-      <div class="split"><div><small><span data-es="Ahorro mensual" data-en="Monthly savings">Ahorro mensual</span></small><b id="mes">RD$0</b></div><div><small><span data-es="Ahorro al año" data-en="Yearly savings">Ahorro al año</span></small><b id="ano">RD$0</b></div></div>
+      <div class="big serif" id="horas" style="color:#fff">0</div>
+      <div class="split"><div><small><span data-es="Ahorro mensual" data-en="Monthly savings">Ahorro mensual</span></small><b id="mes">0</b></div><div><small><span data-es="Ahorro al año" data-en="Yearly savings">Ahorro al año</span></small><b id="ano">0</b></div></div>
     </div>
   </div>
 </div></section>
 
-<section id="precios"><div class="wrap">
-  <span class="eyebrow"><span data-es="Precios" data-en="Pricing">Precios</span></span>
-  <h2 class="serif"><span data-es="Planes para cada tamaño de empresa." data-en="Plans for every company size.">Planes para cada tamaño de empresa.</span></h2>
-  <p class="lead"><span data-es="Sin contratos de un año. Sin costos ocultos." data-en="No one-year contracts. No hidden costs.">Sin contratos de un año. Sin costos ocultos.</span></p>
+<section class="bloque" id="precios"><div class="wrap">
+  <h2 class="serif"><span data-es="Precios claros" data-en="Clear pricing">Precios claros</span></h2>
+  <p class="lead"><span data-es="Pagas por el tamaño de tu empresa, en dólares (US$). Sin costos escondidos." data-en="You pay by company size, in US dollars. No hidden costs.">Pagas por el tamaño de tu empresa, en dólares (US$). Sin costos escondidos.</span></p>
   <div class="plans">
-    <div class="plan"><div class="pn">Starter</div><div class="pr serif">$49<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 15 empleados · 1 admin" data-en="Up to 15 employees · 1 admin">Hasta 15 empleados · 1 admin</span><br><span data-es="Implementación: $99 (pago único)" data-en="Setup: $99 (one-time)">Implementación: $99 (pago único)</span></div><ul><li><span data-es="Gestión de empleados" data-en="Employee management">Gestión de empleados</span></li><li><span data-es="Control de asistencia" data-en="Attendance tracking">Control de asistencia</span></li><li><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></li><li><span data-es="Portal del empleado" data-en="Employee portal">Portal del empleado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Starter" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Business <span class="tag"><span data-es="Más popular" data-en="Most popular">Más popular</span></span></div><div class="pr serif">$119<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 50 empleados · 5 admins" data-en="Up to 50 employees · 5 admins">Hasta 50 empleados · 5 admins</span><br><span data-es="Implementación: $199 (pago único)" data-en="Setup: $199 (one-time)">Implementación: $199 (pago único)</span></div><ul><li><span data-es="Todo lo de Starter" data-en="Everything in Starter">Todo lo de Starter</span></li><li><span data-es="Nómina automatizada" data-en="Automated payroll">Nómina automatizada</span></li><li><span data-es="Reclutamiento" data-en="Recruiting">Reclutamiento</span></li><li><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></li></ul><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Business" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Pro</div><div class="pr serif">$249<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 150 empleados · admins ilimitados" data-en="Up to 150 employees · unlimited admins">Hasta 150 empleados · admins ilimitados</span><br><span data-es="Implementación: $499 (pago único)" data-en="Setup: $499 (one-time)">Implementación: $499 (pago único)</span></div><ul><li><span data-es="Todo lo de Business" data-en="Everything in Business">Todo lo de Business</span></li><li><span data-es="Organigrama avanzado" data-en="Advanced org chart">Organigrama avanzado</span></li><li><span data-es="API access" data-en="API access">API access</span></li><li><span data-es="Gestor de cuenta dedicado" data-en="Dedicated account manager">Gestor de cuenta dedicado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Pro" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Enterprise</div><div class="pr serif"><span data-es="A medida" data-en="Custom">A medida</span></div><div class="ps"><span data-es="Empleados ilimitados · SLA garantizado" data-en="Unlimited employees · guaranteed SLA">Empleados ilimitados · SLA garantizado</span><br><span data-es="Implementación: a medida" data-en="Setup: custom">Implementación: a medida</span></div><ul><li><span data-es="Todo lo de Pro" data-en="Everything in Pro">Todo lo de Pro</span></li><li><span data-es="Integración con sistemas" data-en="System integrations">Integración con sistemas</span></li><li><span data-es="SLA 99.9% garantizado" data-en="99.9% SLA guaranteed">SLA 99.9% garantizado</span></li><li><span data-es="Soporte 24/7" data-en="24/7 support">Soporte 24/7</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Enterprise" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div>
+    <div class="plan"><div class="pn">Starter</div><div class="pr serif">US$49<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 15 empleados · 1 admin" data-en="Up to 15 employees · 1 admin">Hasta 15 empleados · 1 admin</span><br><span data-es="Implementación: US$99 (pago único)" data-en="Setup: US$99 (one-time)">Implementación: US$99 (pago único)</span></div><ul><li><span data-es="Gestión de empleados" data-en="Employee management">Gestión de empleados</span></li><li><span data-es="Control de asistencia" data-en="Attendance tracking">Control de asistencia</span></li><li><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></li><li><span data-es="Portal del empleado" data-en="Employee portal">Portal del empleado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Starter" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Business <span class="tag"><span data-es="Más popular" data-en="Most popular">Más popular</span></span></div><div class="pr serif">US$119<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 50 empleados · 5 admins" data-en="Up to 50 employees · 5 admins">Hasta 50 empleados · 5 admins</span><br><span data-es="Implementación: US$199 (pago único)" data-en="Setup: US$199 (one-time)">Implementación: US$199 (pago único)</span></div><ul><li><span data-es="Todo lo de Starter" data-en="Everything in Starter">Todo lo de Starter</span></li><li><span data-es="Nómina automatizada" data-en="Automated payroll">Nómina automatizada</span></li><li><span data-es="Reclutamiento" data-en="Recruiting">Reclutamiento</span></li><li><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></li></ul><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Business" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Pro</div><div class="pr serif">US$249<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 150 empleados · admins ilimitados" data-en="Up to 150 employees · unlimited admins">Hasta 150 empleados · admins ilimitados</span><br><span data-es="Implementación: US$499 (pago único)" data-en="Setup: US$499 (one-time)">Implementación: US$499 (pago único)</span></div><ul><li><span data-es="Todo lo de Business" data-en="Everything in Business">Todo lo de Business</span></li><li><span data-es="Organigrama avanzado" data-en="Advanced org chart">Organigrama avanzado</span></li><li><span data-es="API access" data-en="API access">API access</span></li><li><span data-es="Gestor de cuenta dedicado" data-en="Dedicated account manager">Gestor de cuenta dedicado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Pro" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Enterprise</div><div class="pr serif"><span data-es="A medida" data-en="Custom">A medida</span></div><div class="ps"><span data-es="Empleados ilimitados · SLA garantizado" data-en="Unlimited employees · guaranteed SLA">Empleados ilimitados · SLA garantizado</span><br><span data-es="Implementación: a medida" data-en="Setup: custom">Implementación: a medida</span></div><ul><li><span data-es="Todo lo de Pro" data-en="Everything in Pro">Todo lo de Pro</span></li><li><span data-es="Integración con sistemas" data-en="System integrations">Integración con sistemas</span></li><li><span data-es="SLA 99.9% garantizado" data-en="99.9% SLA guaranteed">SLA 99.9% garantizado</span></li><li><span data-es="Soporte 24/7" data-en="24/7 support">Soporte 24/7</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Enterprise" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div>
   </div>
-</div></section>
-
-<section class="band"><div class="wrap two">
-  <div>
-    <span class="eyebrow">Portal Fleet</span>
-    <h2 class="serif"><span data-es="Cada vehículo con su historial. Y quién lo maneja." data-en="Every vehicle with its history. And who drives it.">Cada vehículo con su historial. Y quién lo maneja.</span></h2>
-    <ul class="check"><li><span data-es="Asignación de conductores y uso de cada unidad" data-en="Driver assignment and usage for every unit">Asignación de conductores y uso de cada unidad</span></li><li><span data-es="Fotos, kilometraje e historial de cada unidad" data-en="Photos, mileage and history for every unit">Fotos, kilometraje e historial de cada unidad</span></li><li><span data-es="Alertas de mantenimiento y documentos por vencer" data-en="Alerts for maintenance and expiring documents">Alertas de mantenimiento y documentos por vencer</span></li><li><span data-es="Reporte de incidentes con evidencia" data-en="Incident reports with evidence">Reporte de incidentes con evidencia</span></li></ul>
-    <a class="btn" style="margin-top:28px" href="/flotilla/"><span data-es="Conocer Portal Fleet" data-en="Explore Portal Fleet">Conocer Portal Fleet</span></a>
-  </div>
-  <div class="card"><div class="cardin">
-    <div class="eyebrow" style="margin-bottom:10px"><span data-es="Flotilla · 4 vehículos" data-en="Fleet · 4 vehicles">Flotilla · 4 vehículos</span></div>
-    <div class="row"><span>Toyota Hilux · A123456</span><span class="pill warn"><span data-es="Mantenimiento pronto" data-en="Maintenance soon">Mantenimiento pronto</span></span></div><div class="row"><span>Nissan Frontier · L456789</span><span class="pill ok"><span data-es="Al día" data-en="Up to date">Al día</span></span></div><div class="row"><span>Hyundai H1 · I789012</span><span class="pill ok"><span data-es="Al día" data-en="Up to date">Al día</span></span></div><div class="row"><span>Isuzu D-Max · L345678</span><span class="pill warn"><span data-es="Seguro vence en 12 días" data-en="Insurance due in 12 days">Seguro vence en 12 días</span></span></div>
-  </div></div>
+  <p class="hint" style="font-size:14px;margin-top:20px"><span data-es="¿Buscas solo flotilla? Mira los &lt;a href=&quot;/flotilla/#precios&quot;&gt;precios de Portal Fleet&lt;/a&gt;." data-en="Only need fleet? See &lt;a href=&quot;/flotilla/#precios&quot;&gt;Portal Fleet pricing&lt;/a&gt;.">¿Buscas solo flotilla? Mira los <a href="/flotilla/#precios">precios de Portal Fleet</a>.</span></p>
 </div></section>
 <footer id="contacto"><div class="wrap">
   <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
@@ -170,29 +194,19 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 </div></footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script>
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
-  document.querySelectorAll('.tabs button,.pane').forEach(function(e){e.classList.remove('on');});
-  b.classList.add('on');document.getElementById('p-'+b.dataset.t).classList.add('on');};});
-var pad=function(n){return String(n).padStart(2,'0');};
-var P={es:['Entrada','Salida almuerzo','Regreso almuerzo','Salida'],en:['Clock in','Lunch out','Lunch in','Clock out']};
-var i=0,logT=[],vac=0;
-function L(){return window.LANG||'es';}
-function tick(){var d=new Date();reloj.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-  fecha.textContent=d.toLocaleDateString(L()==='es'?'es-DO':'en-US',{weekday:'long',day:'numeric',month:'long'});}
-function draw(){var l=L(),p=P[l];
-  marcar.textContent=i<4?(l==='es'?'Marcar ':'')+(l==='es'?p[i].toLowerCase():p[i]):(l==='es'?'Jornada completa':'Day complete');
-  log.innerHTML=logT.map(function(t,k){return '<div class="row"><span>'+p[k]+'</span><span class="pill ok">'+t+(l==='es'?' · registrado':' · recorded')+'</span></div>';}).join('');
-  var st=[['Sin enviar','Not sent',''],['Pendiente','Pending','warn'],['Aprobada','Approved','ok']][vac];
-  estado.textContent=l==='es'?st[0]:st[1];estado.className='pill '+st[2];tick();}
-window.onLang=draw;
-marcar.onclick=function(){if(i>=4)return;var d=new Date();logT.push(pad(d.getHours())+':'+pad(d.getMinutes()));i++;draw();};
-pedir.onclick=function(){if(vac)return;vac=1;draw();setTimeout(function(){vac=2;dias.textContent='11';draw();},1800);};
-setInterval(tick,1000);
-var fmt=function(n){return 'RD$'+Math.round(n).toLocaleString('en-US');};
-function calc(){var e=+emp.value,s=+sol.value,m=+min.value,c=+cos.value;
-  vEmp.textContent=e;vSol.textContent=s;vMin.textContent=m;vCos.textContent=c;
-  var h=e*s*m/60*0.7;horas.textContent=Math.round(h);mes.textContent=fmt(h*c);ano.textContent=fmt(h*c*12);}
-['emp','sol','min','cos'].forEach(function(k){document.getElementById(k).oninput=calc;});calc();draw();
+(function(){var c=document.getElementById('carrusel');if(!c)return;var t=c.querySelectorAll('.tarjeta'),d=document.getElementById('dots'),i=0,timer;
+t.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Ejemplo '+(k+1));b.onclick=function(){go(k);restart();};d.appendChild(b);});
+function go(k){t[i].classList.remove('on');d.children[i].classList.remove('on');i=k;t[i].classList.add('on');d.children[i].classList.add('on');}
+function restart(){clearInterval(timer);timer=setInterval(function(){go((i+1)%t.length);},4000);}
+go(0);restart();c.onmouseenter=function(){clearInterval(timer)};c.onmouseleave=restart;})();
+(function(){var g=function(i){return document.getElementById(i)};if(!g('emp'))return;
+function calc(){var m=g('mon').value,usd=m==='US$';var c=g('cos');
+ if(usd&&+c.max!==60){c.min=3;c.max=60;c.step=1;c.value=8;} if(!usd&&+c.max!==1500){c.min=150;c.max=1500;c.step=50;c.value=400;}
+ var e=+g('emp').value,s=+g('sol').value,mi=+g('min').value,co=+c.value;
+ g('vEmp').textContent=e;g('vSol').textContent=s;g('vMin').textContent=mi;g('vCos').textContent=co;
+ var h=e*s*mi/60*0.7,f=function(n){return m+Math.round(n).toLocaleString('en-US')};
+ g('horas').textContent=Math.round(h);g('mes').textContent=f(h*co);g('ano').textContent=f(h*co*12);}
+['emp','sol','min','cos','mon'].forEach(function(k){g(k).oninput=calc;g(k).onchange=calc;});calc();})();
 </script>
 <script>
 (function(){
