@@ -56,7 +56,7 @@ ul.check{list-style:none;margin-top:22px}ul.check li{padding:9px 0;border-bottom
 .mod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
 .mod:nth-child(even) .txt{order:2}
 .mod h3{font-size:34px;margin:10px 0 14px;line-height:1.1}
-.cardimg{width:100%;height:200px;object-fit:cover;display:block}.cardin{padding:22px}
+.cardimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 25%;display:block}.cardin{padding:22px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--ink)}
 .plan{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
 .plan:last-child{border-right:0}
@@ -70,6 +70,37 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 .fine{margin-top:50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .fine a{text-decoration:none;margin-left:18px}
 @media(max-width:900px){.hero,.calc,.two,.mod{grid-template-columns:1fr}.mod:nth-child(even) .txt{order:0}.hero h1,.ph1{font-size:40px}h2{font-size:32px}.grid3{grid-template-columns:1fr}nav .links{display:none}.plan{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+/* ── Tema D: azul Portal RH, sin estilo de revista ── */
+:root{--ink:#0F2A6B;--azul:#1E4FD8;--muted:#5C6470;--line:#E6E8EC;--soft:#F5F7FB}
+body{color:#1B1F24}
+.serif{font-family:inherit;font-weight:800;letter-spacing:-.01em;color:#0F2A6B}
+.btn{background:var(--azul);border-radius:8px}
+.btn.ghost{background:#fff;color:#0F2A6B;border:1px solid var(--line)}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--azul)}
+.hero h1,.ph1{font-size:44px;line-height:1.12}
+h2{font-size:32px;line-height:1.2}
+.result{background:#0F2A6B}
+.grid3{border-top-color:var(--line)}
+.logo{color:#0F2A6B}
+nav .links a.on{color:var(--azul)}
+.plan .pr{font-size:40px}
+.heroD{padding:56px 0 0;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.heroD h1{font-size:46px;line-height:1.12;max-width:760px}
+.heroD .sub{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 26px}
+.pantalla{margin-top:40px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 40px -20px rgba(15,42,107,.35);background:#fff}
+.pantalla img,.captura img{display:block;width:100%}
+.bloque{padding:80px 0;border-top:1px solid var(--line)}.bloque.soft{background:var(--soft)}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}.fila.inv{grid-template-columns:7fr 5fr}.fila.inv .texto{order:2}
+.texto p{color:var(--muted);font-size:17px;margin-bottom:14px}.texto ul{margin:6px 0 0 18px;font-size:15.5px}.texto li{margin:6px 0}
+.captura{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -25px rgba(15,42,107,.35);background:#fff}
+.nota{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.franjaD{background:#0F2A6B;color:#fff;padding:70px 0}.franjaD .texto p{color:#C9D5F5}
+.carrusel{position:relative;aspect-ratio:1.6/1}
+.tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
+@media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
 </style>
 </head>
 <body>
