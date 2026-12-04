@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad — Portal RH</title>
+<meta name="description" content="Seguridad — Portal RH">
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--ink:#121417;--muted:#5b616b;--line:#e4e4e0;--bg:#fff;--soft:#f4f4f1;--ok:#12805c;--warn:#b26a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.logo img{width:30px;height:30px;border-radius:7px}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)} nav .links a{text-decoration:none} nav .links a.on{color:var(--ink);font-weight:600}
+.navr{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;padding:72px 0 80px;align-items:center}
+.hero h1,.ph1{font-size:60px;line-height:1.03;margin:18px 0 22px}
+.hero p{font-size:19px;color:var(--muted);max-width:470px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.demo,.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.22);background:#fff}
+.demo .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:#d6d6d2}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px;background:none;border:0;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.pane{display:none;padding:22px;min-height:320px}.pane.on{display:block}
+.clock{font-size:46px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.pill.ok{background:#e3f4ec;color:var(--ok)}.pill.warn{background:#fff1dc;color:var(--warn)}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-size:44px;line-height:1.08;margin:12px 0 18px;max-width:760px}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.grid3>div{padding:26px 26px 0 0}.grid3 h3{font-size:20px;margin-bottom:8px}.grid3 p{color:var(--muted);font-size:15px}
+.num{font-size:13px;color:var(--muted);margin-bottom:28px;display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;align-items:start}
+label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin:22px 0 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.result{background:var(--ink);color:#fff;border-radius:12px;padding:36px}
+.result .big{font-size:72px;line-height:1}.result small{color:#a9adb5;font-size:13px}
+.result .split{display:flex;gap:36px;margin-top:28px;padding-top:22px;border-top:1px solid #2c3036}
+.result .split b{font-size:26px;display:block;font-weight:500}
+.band{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ul.check{list-style:none;margin-top:22px}ul.check li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.mod:nth-child(even) .txt{order:2}
+.mod h3{font-size:34px;margin:10px 0 14px;line-height:1.1}
+.cardimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 25%;display:block}.cardin{padding:22px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--ink)}
+.plan{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
+.plan:last-child{border-right:0}
+.plan .pn{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan .pr{font-size:48px;margin:10px 0 2px}.plan .pr small{font-size:15px;color:var(--muted);font-family:inherit}
+.plan .ps{font-size:13px;color:var(--muted);margin-bottom:16px}
+.plan ul{list-style:none;margin-bottom:22px}.plan li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+footer{padding:70px 0 40px;border-top:1px solid var(--line)}
+.final{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}.final h2{margin:0}
+.fine{margin-top:50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fine a{text-decoration:none;margin-left:18px}
+@media(max-width:900px){.hero,.calc,.two,.mod{grid-template-columns:1fr}.mod:nth-child(even) .txt{order:0}.hero h1,.ph1{font-size:40px}h2{font-size:32px}.grid3{grid-template-columns:1fr}nav .links{display:none}.plan{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+/* ── Tema D: azul Portal RH, sin estilo de revista ── */
+:root{--ink:#0F2A6B;--azul:#1E4FD8;--muted:#5C6470;--line:#E6E8EC;--soft:#F5F7FB}
+body{color:#1B1F24}
+.serif{font-family:inherit;font-weight:800;letter-spacing:-.01em;color:#0F2A6B}
+.btn{background:var(--azul);border-radius:8px}
+.btn.ghost{background:#fff;color:#0F2A6B;border:1px solid var(--line)}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--azul)}
+.hero h1,.ph1{font-size:44px;line-height:1.12}
+h2{font-size:32px;line-height:1.2}
+.result{background:#0F2A6B}
+.grid3{border-top-color:var(--line)}
+.logo{color:#0F2A6B}
+nav .links a.on{color:var(--azul)}
+.plan .pr{font-size:40px}
+.heroD{padding:56px 0 0;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.heroD h1{font-size:46px;line-height:1.12;max-width:760px}
+.heroD .sub{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 26px}
+.pantalla{margin-top:40px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 40px -20px rgba(15,42,107,.35);background:#fff}
+.pantalla img,.captura img{display:block;width:100%}
+.bloque{padding:80px 0;border-top:1px solid var(--line)}.bloque.soft{background:var(--soft)}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}.fila.inv{grid-template-columns:7fr 5fr}.fila.inv .texto{order:2}
+.texto p{color:var(--muted);font-size:17px;margin-bottom:14px}.texto ul{margin:6px 0 0 18px;font-size:15.5px}.texto li{margin:6px 0}
+.captura{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -25px rgba(15,42,107,.35);background:#fff}
+.nota{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.franjaD{background:#0F2A6B;color:#fff;padding:70px 0}.franjaD .texto p{color:#C9D5F5}
+.carrusel{position:relative;aspect-ratio:1.6/1}
+.tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.paso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.paso .ic{font-size:22px;margin-bottom:6px}.paso h3{font-size:16px;color:#0F2A6B;margin-bottom:6px}.paso p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
+@media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
+</style>
+<style>
+.legal-hero{padding:72px 0 30px}.legal-hero h1{font-family:Georgia,serif;font-weight:400;font-size:52px;letter-spacing:-.02em;margin:6px 0 10px}
+.legal-hero p{color:var(--muted)}
+.legal-body{max-width:760px;padding-bottom:80px}
+.legal-body h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:44px 0 12px;max-width:none}
+.legal-body h3{font-size:17px;margin:24px 0 8px}
+.legal-body p,.legal-body li{color:#33373d;font-size:16px;margin-bottom:12px}
+.legal-body ul,.legal-body ol{padding-left:22px;margin-bottom:14px}
+.legal-note,.report-box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:20px 0;font-size:15px}
+.security-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--ink);margin:30px 0}
+.security-card{padding:22px 22px 10px 0}.security-card .icon{display:none}
+.security-card h3{margin-top:0}
+.legal-body a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap"><nav>
+  <a class="logo" href="/"><img src="apple-touch-icon.png" alt="Portal RH">Portal RH</a>
+  <div class="links"><a href="/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a href="/soluciones.html"><span data-es="Soluciones" data-en="Solutions">Soluciones</span></a><a href="/flotilla/"><span data-es="Flotilla" data-en="Fleet">Flotilla</span></a><a href="/contacto.html"><span data-es="Contacto" data-en="Contact">Contacto</span></a></div>
+  <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+  <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
+</nav></div>
+<div class="wrap"><div class="legal-hero">
+  <p class="breadcrumb"><a href="index.html">Inicio</a> / Seguridad</p>
+  <h1>Seguridad</h1>
+  <p>Cómo protegemos los datos de tu empresa y tus empleados</p>
+</div>
+
+<div class="legal-body">
+
+  <p>En Portal RH, la seguridad no es una característica opcional — es la base de todo lo que construimos. A continuación detallamos las medidas que implementamos para proteger la información de tu organización.</p>
+
+  <div class="security-cards">
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3>Cifrado en tránsito</h3>
+      <p>Todas las comunicaciones usan TLS 1.2 o superior. Ningún dato viaja sin cifrar.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+      </div>
+      <h3>Cifrado en reposo</h3>
+      <p>La base de datos y los backups están cifrados en disco con AES-256.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Aislamiento por empresa</h3>
+      <p>Cada empresa opera en un subdominio propio con datos completamente aislados.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </div>
+      <h3>Backups automáticos</h3>
+      <p>Respaldos diarios automáticos con retención de 30 días y restauración probada.</p>
+    </div>
+  </div>
+
+  <h2>Autenticación y control de acceso</h2>
+  <p>Portal RH implementa controles estrictos sobre quién puede acceder a cada recurso:</p>
+  <ul>
+    <li>Las contraseñas se almacenan con hash <strong>bcrypt</strong> — nunca en texto plano.</li>
+    <li>Las sesiones expiran automáticamente tras un período de inactividad.</li>
+    <li>El sistema aplica <strong>control de acceso basado en roles</strong> (RBAC): administrador, supervisor y empleado, cada uno con permisos diferenciados.</li>
+    <li>Cada empresa solo puede ver y operar con sus propios datos — es técnicamente imposible acceder a datos de otra organización.</li>
+  </ul>
+
+  <h2>Infraestructura y disponibilidad</h2>
+  <p>Portal RH se aloja en infraestructura de nube de nivel empresarial:</p>
+  <ul>
+    <li><strong>Vercel</strong> para el frontend y API — CDN global, auto-scaling, protección DDoS incluida.</li>
+    <li><strong>PostgreSQL gestionado</strong> con alta disponibilidad y réplicas automáticas.</li>
+    <li>Actualizaciones de seguridad del sistema operativo y dependencias aplicadas regularmente.</li>
+    <li>Objetivo de disponibilidad: <strong>99.9% mensual</strong>.</li>
+  </ul>
+
+  <h2>Gestión de acceso interno</h2>
+  <p>El acceso del equipo de Portal RH a los sistemas de producción es:</p>
+  <ul>
+    <li>Restringido al mínimo personal necesario (principio de mínimo privilegio).</li>
+    <li>Auditado con registros de actividad.</li>
+    <li>Protegido con autenticación multifactor (MFA) en todas las cuentas administrativas.</li>
+  </ul>
+  <p>Ningún miembro del equipo accede a datos de clientes sin una solicitud de soporte explícita y autorizada.</p>
+
+  <h2>Correo electrónico transaccional</h2>
+  <p>Los correos enviados desde Portal RH (notificaciones, aprobaciones, alertas) utilizan el servicio <strong>Resend</strong> con dominio verificado y registros SPF, DKIM y DMARC activos, lo que garantiza autenticidad y reduce riesgo de suplantación.</p>
+
+  <h2>Responsabilidad compartida</h2>
+  <p>La seguridad es una responsabilidad compartida. Portal RH protege la infraestructura y los datos en tránsito y en reposo. A su vez, la empresa cliente es responsable de:</p>
+  <ul>
+    <li>Mantener contraseñas seguras y no compartirlas.</li>
+    <li>Desactivar cuentas de empleados que abandonen la organización.</li>
+    <li>Reportar accesos sospechosos o incidentes de seguridad de forma oportuna.</li>
+  </ul>
+
+  <div class="report-box">
+    <h3>Reportar una vulnerabilidad</h3>
+    <p>Si descubres un problema de seguridad en Portal RH, te pedimos reportarlo de forma responsable escribiendo a <a href="mailto:info@portal-hr.com">info@portal-hr.com</a>. Nos comprometemos a responder en un plazo máximo de 48 horas hábiles y a reconocer públicamente las contribuciones responsables.</p>
+  </div>
+
+</div>
+
+</div>
+<footer id="contacto"><div class="wrap">
+  <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
+  <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
+  <div class="fine"><span>© <span id="yr">2026</span> Portal RH · <a href="mailto:info@portal-hr.com" style="margin:0">info@portal-hr.com</a></span>
+  <span><a href="privacidad.html"><span data-es="Privacidad" data-en="Privacy">Privacidad</span></a><a href="terminos.html"><span data-es="Términos" data-en="Terms">Términos</span></a><a href="seguridad.html"><span data-es="Seguridad" data-en="Security">Seguridad</span></a></span></div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  function apply(l){
+    document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
+    document.documentElement.lang=l;
+    var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
+    window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
+    if(window.onLang) window.onLang(l);
+  }
+  var l='es'; try{l=localStorage.getItem('prh_lang')||'es';}catch(e){}
+  window.toggleLang=function(){apply(window.LANG==='es'?'en':'es');};
+  apply(l);
+})();
+</script>
+</body></html>

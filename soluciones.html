@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluciones — Portal RH</title>
+<meta name="description" content="Módulos de Portal RH: empleados, asistencia, vacaciones, nómina, desempeño, entrenamientos, reconocimientos, reclutamiento y documentos.">
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--ink:#121417;--muted:#5b616b;--line:#e4e4e0;--bg:#fff;--soft:#f4f4f1;--ok:#12805c;--warn:#b26a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.logo img{width:30px;height:30px;border-radius:7px}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)} nav .links a{text-decoration:none} nav .links a.on{color:var(--ink);font-weight:600}
+.navr{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;padding:72px 0 80px;align-items:center}
+.hero h1,.ph1{font-size:60px;line-height:1.03;margin:18px 0 22px}
+.hero p{font-size:19px;color:var(--muted);max-width:470px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.demo,.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.22);background:#fff}
+.demo .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:#d6d6d2}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px;background:none;border:0;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.pane{display:none;padding:22px;min-height:320px}.pane.on{display:block}
+.clock{font-size:46px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.pill.ok{background:#e3f4ec;color:var(--ok)}.pill.warn{background:#fff1dc;color:var(--warn)}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-size:44px;line-height:1.08;margin:12px 0 18px;max-width:760px}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.grid3>div{padding:26px 26px 0 0}.grid3 h3{font-size:20px;margin-bottom:8px}.grid3 p{color:var(--muted);font-size:15px}
+.num{font-size:13px;color:var(--muted);margin-bottom:28px;display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;align-items:start}
+label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin:22px 0 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.result{background:var(--ink);color:#fff;border-radius:12px;padding:36px}
+.result .big{font-size:72px;line-height:1}.result small{color:#a9adb5;font-size:13px}
+.result .split{display:flex;gap:36px;margin-top:28px;padding-top:22px;border-top:1px solid #2c3036}
+.result .split b{font-size:26px;display:block;font-weight:500}
+.band{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ul.check{list-style:none;margin-top:22px}ul.check li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.mod:nth-child(even) .txt{order:2}
+.mod h3{font-size:34px;margin:10px 0 14px;line-height:1.1}
+.cardimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 25%;display:block}.cardin{padding:22px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--ink)}
+.plan{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
+.plan:last-child{border-right:0}
+.plan .pn{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan .pr{font-size:48px;margin:10px 0 2px}.plan .pr small{font-size:15px;color:var(--muted);font-family:inherit}
+.plan .ps{font-size:13px;color:var(--muted);margin-bottom:16px}
+.plan ul{list-style:none;margin-bottom:22px}.plan li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+footer{padding:70px 0 40px;border-top:1px solid var(--line)}
+.final{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}.final h2{margin:0}
+.fine{margin-top:50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fine a{text-decoration:none;margin-left:18px}
+@media(max-width:900px){.hero,.calc,.two,.mod{grid-template-columns:1fr}.mod:nth-child(even) .txt{order:0}.hero h1,.ph1{font-size:40px}h2{font-size:32px}.grid3{grid-template-columns:1fr}nav .links{display:none}.plan{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+/* ── Tema D: azul Portal RH, sin estilo de revista ── */
+:root{--ink:#0F2A6B;--azul:#1E4FD8;--muted:#5C6470;--line:#E6E8EC;--soft:#F5F7FB}
+body{color:#1B1F24}
+.serif{font-family:inherit;font-weight:800;letter-spacing:-.01em;color:#0F2A6B}
+.btn{background:var(--azul);border-radius:8px}
+.btn.ghost{background:#fff;color:#0F2A6B;border:1px solid var(--line)}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--azul)}
+.hero h1,.ph1{font-size:44px;line-height:1.12}
+h2{font-size:32px;line-height:1.2}
+.result{background:#0F2A6B}
+.grid3{border-top-color:var(--line)}
+.logo{color:#0F2A6B}
+nav .links a.on{color:var(--azul)}
+.plan .pr{font-size:40px}
+.heroD{padding:56px 0 0;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.heroD h1{font-size:46px;line-height:1.12;max-width:760px}
+.heroD .sub{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 26px}
+.pantalla{margin-top:40px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 40px -20px rgba(15,42,107,.35);background:#fff}
+.pantalla img,.captura img{display:block;width:100%}
+.bloque{padding:80px 0;border-top:1px solid var(--line)}.bloque.soft{background:var(--soft)}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}.fila.inv{grid-template-columns:7fr 5fr}.fila.inv .texto{order:2}
+.texto p{color:var(--muted);font-size:17px;margin-bottom:14px}.texto ul{margin:6px 0 0 18px;font-size:15.5px}.texto li{margin:6px 0}
+.captura{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -25px rgba(15,42,107,.35);background:#fff}
+.nota{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.franjaD{background:#0F2A6B;color:#fff;padding:70px 0}.franjaD .texto p{color:#C9D5F5}
+.carrusel{position:relative;aspect-ratio:1.6/1}
+.tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.paso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.paso .ic{font-size:22px;margin-bottom:6px}.paso h3{font-size:16px;color:#0F2A6B;margin-bottom:6px}.paso p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
+@media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav>
+  <a class="logo" href="/"><img src="apple-touch-icon.png" alt="Portal RH">Portal RH</a>
+  <div class="links"><a href="/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a href="/soluciones.html" class="on"><span data-es="Soluciones" data-en="Solutions">Soluciones</span></a><a href="/flotilla/"><span data-es="Flotilla" data-en="Fleet">Flotilla</span></a><a href="/contacto.html"><span data-es="Contacto" data-en="Contact">Contacto</span></a></div>
+  <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+  <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
+</nav></div>
+<div class="wrap" style="padding-top:72px">
+  <span class="eyebrow"><span data-es="Soluciones" data-en="Solutions">Soluciones</span></span>
+  <h1 class="serif ph1" style="max-width:840px"><span data-es="Un módulo para cada cosa que hoy haces a mano." data-en="A module for everything you do by hand today.">Un módulo para cada cosa que hoy haces a mano.</span></h1>
+  <p class="lead"><span data-es="Activa solo lo que necesitas. Todo comparte los mismos empleados, permisos y reportes." data-en="Turn on only what you need. Everything shares the same employees, permissions and reports.">Activa solo lo que necesitas. Todo comparte los mismos empleados, permisos y reportes.</span></p>
+  <img src="images/hero-soluciones.jpg" alt="" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;border-radius:12px;margin:40px 0 20px">
+</div>
+<div class="wrap">
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Gestión de empleados" data-en="Employee management">Gestión de empleados</span></span><h3 class="serif"><span data-es="Todo sobre cada persona, en un lugar." data-en="Everything about each person, in one place.">Todo sobre cada persona, en un lugar.</span></h3><p class="lead"><span data-es="Perfil, puesto, salario, supervisor e historial de cada empleado." data-en="Profile, position, salary, supervisor and history for every employee.">Perfil, puesto, salario, supervisor e historial de cada empleado.</span></p><ul class="check"><li><span data-es="Expediente completo por empleado" data-en="Complete file per employee">Expediente completo por empleado</span></li><li><span data-es="Organigrama y departamentos" data-en="Org chart and departments">Organigrama y departamentos</span></li><li><span data-es="Portal propio para cada empleado" data-en="Each employee gets their own portal">Portal propio para cada empleado</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-gestion.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Ana Rodríguez" data-en="Ana Rodríguez">Ana Rodríguez</span></span><span class="pill"><span data-es="Contabilidad" data-en="Accounting">Contabilidad</span></span></div><div class="row"><span><span data-es="Puesto" data-en="Position">Puesto</span></span><b>Analista</b></div><div class="row"><span><span data-es="Supervisor" data-en="Supervisor">Supervisor</span></span><b>Pedro Gil</b></div><div class="row"><span><span data-es="Estado" data-en="Status">Estado</span></span><span class="pill ok"><span data-es="Activo" data-en="Active">Activo</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Asistencia" data-en="Attendance">Asistencia</span></span><h3 class="serif"><span data-es="Marcaciones con hora real." data-en="Punches with the real time.">Marcaciones con hora real.</span></h3><p class="lead"><span data-es="El empleado marca desde el celular. Si corrige una hora, el reporte muestra la que declaró y la real del sistema." data-en="Employees punch from their phone. If they adjust a time, the report shows both the declared and the real system time.">El empleado marca desde el celular. Si corrige una hora, el reporte muestra la que declaró y la real del sistema.</span></p><ul class="check"><li><span data-es="Almuerzo manual o automático" data-en="Manual or automatic lunch">Almuerzo manual o automático</span></li><li><span data-es="Horas atrasadas con límite de días" data-en="Backdated hours with a day limit">Horas atrasadas con límite de días</span></li><li><span data-es="Reporte en Excel y PDF con tu logo" data-en="Excel and PDF report with your logo">Reporte en Excel y PDF con tu logo</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-portal.jpg" alt="" loading="lazy" style="object-position:center 12%"><div class="cardin"><div class="eyebrow" style="margin-bottom:8px">Ana Rodríguez · <span data-es="lunes" data-en="Monday">lunes</span></div><div class="row"><span><span data-es="Entrada" data-en="Clock in">Entrada</span></span><span class="pill ok"><span data-es="08:00 · real 08:00" data-en="08:00 · real 08:00">08:00 · real 08:00</span></span></div><div class="row"><span><span data-es="Salida almuerzo" data-en="Lunch out">Salida almuerzo</span></span><span class="pill ok"><span data-es="12:00 · real 12:02" data-en="12:00 · real 12:02">12:00 · real 12:02</span></span></div><div class="row"><span><span data-es="Regreso" data-en="Lunch in">Regreso</span></span><span class="pill ok"><span data-es="13:00 · real 13:01" data-en="13:00 · real 13:01">13:00 · real 13:01</span></span></div><div class="row"><span><span data-es="Salida" data-en="Clock out">Salida</span></span><span class="pill warn"><span data-es="17:00 · real 17:45" data-en="17:00 · real 17:45">17:00 · real 17:45</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></span><h3 class="serif"><span data-es="Pide, aprueba y listo." data-en="Request, approve, done.">Pide, aprueba y listo.</span></h3><p class="lead"><span data-es="Sin papeles ni mensajes perdidos. Cada quien ve sus días disponibles." data-en="No paperwork or lost messages. Everyone sees their available days.">Sin papeles ni mensajes perdidos. Cada quien ve sus días disponibles.</span></p><ul class="check"><li><span data-es="Aprobación del supervisor desde el celular" data-en="Supervisor approval from the phone">Aprobación del supervisor desde el celular</span></li><li><span data-es="Calendario del equipo" data-en="Team calendar">Calendario del equipo</span></li><li><span data-es="Historial por empleado" data-en="History per employee">Historial por empleado</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-beneficios.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Días disponibles" data-en="Days available">Días disponibles</span></span><b>14</b></div><div class="row"><span><span data-es="Vacaciones 3 días" data-en="3-day vacation">Vacaciones 3 días</span></span><span class="pill ok"><span data-es="Aprobada" data-en="Approved">Aprobada</span></span></div><div class="row"><span><span data-es="Permiso médico" data-en="Medical leave">Permiso médico</span></span><span class="pill warn"><span data-es="Pendiente" data-en="Pending">Pendiente</span></span></div><div class="row"><span><span data-es="Día personal" data-en="Personal day">Día personal</span></span><span class="pill"><span data-es="Borrador" data-en="Draft">Borrador</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Nómina" data-en="Payroll">Nómina</span></span><h3 class="serif"><span data-es="La nómina, sin hojas de Excel." data-en="Payroll, without spreadsheets.">La nómina, sin hojas de Excel.</span></h3><p class="lead"><span data-es="Salarios, descuentos e ingresos extra en un solo lugar." data-en="Salaries, deductions and extra income in one place.">Salarios, descuentos e ingresos extra en un solo lugar.</span></p><ul class="check"><li><span data-es="Volantes de pago para cada empleado" data-en="Pay stubs for every employee">Volantes de pago para cada empleado</span></li><li><span data-es="Historial de pagos" data-en="Payment history">Historial de pagos</span></li><li><span data-es="Exportación para contabilidad" data-en="Export for accounting">Exportación para contabilidad</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-nomina.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Período" data-en="Period">Período</span></span><b><span data-es="1–15 octubre" data-en="Oct 1–15">1–15 octubre</span></b></div><div class="row"><span><span data-es="Empleados" data-en="Employees">Empleados</span></span><b>48</b></div><div class="row"><span><span data-es="Total bruto" data-en="Gross total">Total bruto</span></span><b>RD$1,284,500</b></div><div class="row"><span><span data-es="Estado" data-en="Status">Estado</span></span><span class="pill ok"><span data-es="Lista para pagar" data-en="Ready to pay">Lista para pagar</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Evaluación de desempeño" data-en="Performance reviews">Evaluación de desempeño</span></span><h3 class="serif"><span data-es="Conversaciones con datos, no con memoria." data-en="Conversations with data, not memory.">Conversaciones con datos, no con memoria.</span></h3><p class="lead"><span data-es="Evalúa por competencias y objetivos, y guarda el historial de cada persona." data-en="Review by competencies and goals, and keep each person’s history.">Evalúa por competencias y objetivos, y guarda el historial de cada persona.</span></p><ul class="check"><li><span data-es="Evaluaciones por período" data-en="Reviews by period">Evaluaciones por período</span></li><li><span data-es="Objetivos y competencias" data-en="Goals and competencies">Objetivos y competencias</span></li><li><span data-es="Historial de resultados" data-en="Results history">Historial de resultados</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-reportes.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Período" data-en="Period">Período</span></span><b>2026 · S1</b></div><div class="row"><span><span data-es="Trabajo en equipo" data-en="Teamwork">Trabajo en equipo</span></span><span class="pill ok"><span data-es="4.5 / 5" data-en="4.5 / 5">4.5 / 5</span></span></div><div class="row"><span><span data-es="Puntualidad" data-en="Punctuality">Puntualidad</span></span><span class="pill ok"><span data-es="4.8 / 5" data-en="4.8 / 5">4.8 / 5</span></span></div><div class="row"><span><span data-es="Objetivos" data-en="Goals">Objetivos</span></span><span class="pill warn"><span data-es="3 de 4" data-en="3 of 4">3 de 4</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Entrenamientos" data-en="Training">Entrenamientos</span></span><h3 class="serif"><span data-es="Cursos con evaluación." data-en="Courses with assessments.">Cursos con evaluación.</span></h3><p class="lead"><span data-es="Asigna cursos, el empleado los completa y responde la evaluación ahí mismo." data-en="Assign courses; employees complete them and take the assessment right there.">Asigna cursos, el empleado los completa y responde la evaluación ahí mismo.</span></p><ul class="check"><li><span data-es="Seguimiento de quién completó" data-en="Track who completed">Seguimiento de quién completó</span></li><li><span data-es="Evaluaciones con nota" data-en="Graded assessments">Evaluaciones con nota</span></li><li><span data-es="Disponible también para administradores" data-en="Available for admins too">Disponible también para administradores</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-gestion.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Seguridad en el trabajo" data-en="Workplace safety">Seguridad en el trabajo</span></span><span class="pill ok"><span data-es="Completado · 90%" data-en="Completed · 90%">Completado · 90%</span></span></div><div class="row"><span><span data-es="Servicio al cliente" data-en="Customer service">Servicio al cliente</span></span><span class="pill warn"><span data-es="En progreso" data-en="In progress">En progreso</span></span></div><div class="row"><span><span data-es="Inducción" data-en="Onboarding">Inducción</span></span><span class="pill ok"><span data-es="Completado" data-en="Completed">Completado</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></span><h3 class="serif"><span data-es="Que el buen trabajo se note." data-en="Make good work visible.">Que el buen trabajo se note.</span></h3><p class="lead"><span data-es="Reconoce logros y aniversarios, y que todo el equipo lo vea." data-en="Celebrate achievements and anniversaries, and let the whole team see it.">Reconoce logros y aniversarios, y que todo el equipo lo vea.</span></p><ul class="check"><li><span data-es="Reconocimientos entre compañeros" data-en="Peer-to-peer recognition">Reconocimientos entre compañeros</span></li><li><span data-es="Aniversarios y cumpleaños" data-en="Anniversaries and birthdays">Aniversarios y cumpleaños</span></li><li><span data-es="Historial en el perfil" data-en="History on the profile">Historial en el perfil</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-portal.jpg" alt="" loading="lazy" style="object-position:center 12%"><div class="cardin"><div class="row"><span><span data-es="María Gómez" data-en="María Gómez">María Gómez</span></span><span class="pill ok"><span data-es="Empleada del mes" data-en="Employee of the month">Empleada del mes</span></span></div><div class="row"><span><span data-es="José Martínez" data-en="José Martínez">José Martínez</span></span><span class="pill"><span data-es="5 años en la empresa" data-en="5 years with the company">5 años en la empresa</span></span></div><div class="row"><span><span data-es="Equipo de ventas" data-en="Sales team">Equipo de ventas</span></span><span class="pill ok"><span data-es="Meta cumplida" data-en="Goal reached">Meta cumplida</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Reclutamiento" data-en="Recruiting">Reclutamiento</span></span><h3 class="serif"><span data-es="De la vacante al primer día, con IA." data-en="From job post to day one, with AI.">De la vacante al primer día, con IA.</span></h3><p class="lead"><span data-es="La IA te ayuda en cada paso: escribe la vacante, ordena los CV, hace la primera entrevista y tú decides." data-en="AI helps at every step: it writes the job post, ranks résumés, runs the first interview, and you decide.">La IA te ayuda en cada paso: escribe la vacante, ordena los CV, hace la primera entrevista y tú decides.</span></p><ul class="check"><li><span data-es="Vacante escrita por IA, con tu logo" data-en="AI-written job post with your logo">Vacante escrita por IA, con tu logo</span></li><li><span data-es="HireRank: ranking de candidatos con IA, exportable a Excel y PDF" data-en="HireRank: AI candidate ranking, exportable to Excel and PDF">HireRank: ranking de candidatos con IA, exportable a Excel y PDF</span></li><li><span data-es="Entrevista inicial por chat con IA y reporte con recomendación" data-en="AI chat interview with a report and recommendation">Entrevista inicial por chat con IA y reporte con recomendación</span></li><li><span data-es="Correos de entrevista y resultado, individuales o masivos" data-en="Interview and result emails, one by one or in bulk">Correos de entrevista y resultado, individuales o masivos</span></li><li><span data-es="Verificación de antecedentes con autorización" data-en="Background checks with consent">Verificación de antecedentes con autorización</span></li><li><span data-es="Contratar crea el perfil del empleado" data-en="Hiring creates the employee profile">Contratar crea el perfil del empleado</span></li></ul></div>
+<div class="card"><img class="cardimg" src="images/foto-vacantes.jpg" alt="" loading="lazy"><div class="cardin"><div class="row"><span><span data-es="Aplicaciones" data-en="Applications">Aplicaciones</span></span><b>23</b></div><div class="row"><span>María Gómez</span><span class="pill ok"><span data-es="HireRank 92" data-en="HireRank 92">HireRank 92</span></span></div><div class="row"><span>José Martínez</span><span class="pill ok"><span data-es="Entrevista IA · 8/10" data-en="AI interview · 8/10">Entrevista IA · 8/10</span></span></div><div class="row"><span>Rosa Jiménez</span><span class="pill"><span data-es="Invitada a entrevista" data-en="Invited to interview">Invitada a entrevista</span></span></div><div class="row"><span>Laura Peña</span><span class="pill ok"><span data-es="Contratada" data-en="Hired">Contratada</span></span></div></div></div></div>
+<div class="mod"><div class="txt"><span class="eyebrow"><span data-es="Documentos" data-en="Documents">Documentos</span></span><h3 class="serif"><span data-es="Cada papel en su sitio." data-en="Every document in its place.">Cada papel en su sitio.</span></h3><p class="lead"><span data-es="Contratos, cédulas y certificados por empleado, con alertas cuando algo vence." data-en="Contracts, IDs and certificates per employee, with alerts when something expires.">Contratos, cédulas y certificados por empleado, con alertas cuando algo vence.</span></p><ul class="check"><li><span data-es="Expediente digital por empleado" data-en="Digital file per employee">Expediente digital por empleado</span></li><li><span data-es="Avisos de vencimiento" data-en="Expiration alerts">Avisos de vencimiento</span></li><li><span data-es="Acceso según permisos" data-en="Permission-based access">Acceso según permisos</span></li></ul></div>
+<div class="card"><div class="cardin"><div class="row"><span><span data-es="Contrato de trabajo" data-en="Employment contract">Contrato de trabajo</span></span><span class="pill ok"><span data-es="Firmado" data-en="Signed">Firmado</span></span></div><div class="row"><span><span data-es="Cédula" data-en="ID card">Cédula</span></span><span class="pill ok"><span data-es="Vigente" data-en="Valid">Vigente</span></span></div><div class="row"><span><span data-es="Certificado médico" data-en="Medical certificate">Certificado médico</span></span><span class="pill warn"><span data-es="Vence en 9 días" data-en="Expires in 9 days">Vence en 9 días</span></span></div></div></div></div>
+</div>
+<footer id="contacto"><div class="wrap">
+  <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
+  <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
+  <div class="fine"><span>© <span id="yr">2026</span> Portal RH · <a href="mailto:info@portal-hr.com" style="margin:0">info@portal-hr.com</a></span>
+  <span><a href="privacidad.html"><span data-es="Privacidad" data-en="Privacy">Privacidad</span></a><a href="terminos.html"><span data-es="Términos" data-en="Terms">Términos</span></a><a href="seguridad.html"><span data-es="Seguridad" data-en="Security">Seguridad</span></a></span></div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  function apply(l){
+    document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
+    document.documentElement.lang=l;
+    var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
+    window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
+    if(window.onLang) window.onLang(l);
+  }
+  var l='es'; try{l=localStorage.getItem('prh_lang')||'es';}catch(e){}
+  window.toggleLang=function(){apply(window.LANG==='es'?'en':'es');};
+  apply(l);
+})();
+</script>
+</body></html>
