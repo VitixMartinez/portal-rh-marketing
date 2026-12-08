@@ -159,6 +159,7 @@ nav .links a.on{color:var(--azul)}
       var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
       if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
     });
+    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){a.href='https://app.portal-hr.com/registro?lang='+l;});
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
