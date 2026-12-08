@@ -1,1525 +1,245 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal RH &#8212; Sistema de Recursos Humanos en la Nube</title>
-  <meta name="description" content="Portal RH centraliza asistencia, vacaciones, n&#243;mina, capacitaci&#243;n y desempe&#241;o en una plataforma moderna y segura. Hecho para empresas dominicanas." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="icon" href="apple-touch-icon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy:    #060B18;
-      --navy2:   #0D1526;
-      --navy3:   #111E35;
-      --blue:    #2563EB;
-      --indigo:  #6366F1;
-      --violet:  #8B5CF6;
-      --cyan:    #06B6D4;
-      --white:   #FFFFFF;
-      --gray:    #94A3B8;
-      --border:  rgba(255,255,255,0.08);
-      --glass:   rgba(255,255,255,0.04);
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; color: #0F172A; background: #fff; overflow-x: hidden; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; NAV &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5%; height: 68px;
-      background: rgba(6,11,24,0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: background .3s;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-icon {
-      width: 36px; height: 36px; border-radius: 8px;
-      object-fit: contain;
-    }
-    .nav-logo span { font-size: 1.1rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
-    .nav-logo span em { color: var(--indigo); font-style: normal; }
-    .nav-links { display: flex; align-items: center; gap: 2rem; }
-    .nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--gray); transition: color .2s; }
-    .nav-links a:hover { color: #fff; }
-    .btn-nav {
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff; padding: 0.5rem 1.25rem; border-radius: 8px;
-      font-size: 0.875rem; font-weight: 600; text-decoration: none;
-      transition: opacity .2s, transform .15s;
-      box-shadow: 0 0 20px rgba(99,102,241,0.35);
-    }
-    .btn-nav:hover { opacity: 0.9; transform: translateY(-1px); }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; HERO &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .hero {
-      min-height: 100vh;
-      background: var(--navy);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 100px 5% 80px;
-      position: relative; overflow: hidden;
-    }
-    /* Dot grid background */
-    .hero::before {
-      content: "";
-      position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(99,102,241,0.18) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
-    }
-    /* Glow orbs */
-    .glow-1 {
-      position: absolute; top: 10%; left: 15%;
-      width: 500px; height: 500px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .glow-2 {
-      position: absolute; bottom: 5%; right: 10%;
-      width: 400px; height: 400px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 5rem; width: 100%; max-width: 1200px;
-    }
-    /* Badge */
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3);
-      color: #A5B4FC; font-size: 0.78rem; font-weight: 600;
-      padding: 6px 14px; border-radius: 99px; margin-bottom: 1.5rem;
-      letter-spacing: 0.3px;
-    }
-    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-    .hero-text h1 {
-      font-size: clamp(2.4rem, 4vw, 3.8rem);
-      font-weight: 900; line-height: 1.1;
-      color: #fff; margin-bottom: 1.5rem;
-      letter-spacing: -1px;
-    }
-    .hero-text h1 .grad {
-      background: linear-gradient(135deg, #60A5FA, #A78BFA, #818CF8);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-text p {
-      font-size: 1.1rem; color: var(--gray); line-height: 1.75;
-      margin-bottom: 2.5rem; max-width: 460px;
-    }
-    .hero-cta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 3rem; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff; padding: 0.9rem 2rem; border-radius: 10px;
-      font-size: 1rem; font-weight: 700; text-decoration: none;
-      box-shadow: 0 0 30px rgba(99,102,241,0.4), 0 4px 14px rgba(37,99,235,0.35);
-      transition: all .2s; position: relative; overflow: hidden;
-    }
-    .btn-primary::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
-      transition: opacity .2s; opacity: 0;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(99,102,241,0.55), 0 8px 20px rgba(37,99,235,0.4); }
-    .btn-primary:hover::after { opacity: 1; }
-    .btn-ghost {
-      color: var(--gray); font-weight: 600; font-size: 1rem;
-      text-decoration: none; display: flex; align-items: center; gap: 7px;
-      border: 1px solid var(--border); padding: 0.9rem 1.5rem; border-radius: 10px;
-      transition: all .2s;
-    }
-    .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.2); background: var(--glass); }
-
-    /* Trust badges row */
-    .trust-row {
-      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
-    }
-    .trust-item {
-      display: flex; align-items: center; gap: 6px;
-      color: #64748B; font-size: 0.78rem; font-weight: 500;
-    }
-    .trust-item svg { color: #4ADE80; flex-shrink: 0; }
-    .trust-sep { width: 1px; height: 14px; background: var(--border); }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; HERO DASHBOARD VISUAL &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .hero-visual { position: relative; }
-    .dash-glow {
-      position: absolute; top: -40px; left: -40px; right: -40px; bottom: -40px;
-      background: radial-gradient(ellipse at center, rgba(99,102,241,0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-dashboard {
-      position: relative;
-      background: rgba(13,21,38,0.9);
-      border: 1px solid rgba(99,102,241,0.25);
-      border-radius: 20px;
-      padding: 0;
-      overflow: hidden;
-      box-shadow: 0 0 60px rgba(99,102,241,0.2), 0 30px 80px rgba(0,0,0,0.5);
-      backdrop-filter: blur(20px);
-    }
-    .dash-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid var(--border);
-    }
-    .dash-dots { display: flex; gap: 6px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dot.r { background: #FC5C65; } .dot.y { background: #FED330; } .dot.g { background: #26de81; }
-    .dash-tabs { display: flex; gap: 0; }
-    .dash-tab {
-      font-size: 0.7rem; font-weight: 600; color: var(--gray);
-      padding: 5px 12px; border-radius: 6px; cursor: default;
-    }
-    .dash-tab.active { background: rgba(99,102,241,0.2); color: #A5B4FC; }
-    .dash-body { padding: 18px; }
-    .dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
-    .stat-card {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-    }
-    .stat-label { font-size: 0.6rem; font-weight: 600; color: #4B5E8A; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-    .stat-value { font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .stat-sub { font-size: 0.6rem; color: #4ADE80; margin-top: 3px; font-weight: 600; }
-    .stat-sub.warn { color: #FBBF24; }
-    /* ── ROTATING SCREENS ── */
-    .dash-screens { position: relative; overflow: hidden; height: 218px; }
-    .dash-screen { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
-    .dash-screen.active { opacity: 1; pointer-events: auto; }
-    .dash-table { width: 100%; border-collapse: collapse; }
-    .dash-table th { font-size: 0.58rem; color: #4B5E8A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; padding: 0 4px 6px 0; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .dash-table td { font-size: 0.65rem; color: #CBD5E1; padding: 5px 4px 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
-    .dash-toolbar { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
-    .dash-search-bar { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; padding: 4px 8px; font-size: 0.62rem; color: #64748B; }
-    .dash-btn-xs { background: #2563EB; color: #fff; font-size: 0.61rem; font-weight: 700; border: none; border-radius: 5px; padding: 4px 9px; cursor: default; white-space: nowrap; }
-    .dash-mini-stats { display: flex; gap: 6px; margin-bottom: 9px; }
-    .mini-stat { flex:1; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:7px; padding:7px 8px; }
-    .mini-stat-v { font-size: 1rem; font-weight: 800; color: #fff; line-height:1; }
-    .mini-stat-v.g { color: #4ADE80; } .mini-stat-v.r { color: #F87171; } .mini-stat-v.a { color: #FBBF24; }
-    .mini-stat-l { font-size: 0.56rem; color: #4B5E8A; margin-top: 2px; }
-    .att-row { display: flex; align-items: center; gap: 7px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
-    .att-time { font-size: 0.62rem; color: #60A5FA; font-weight: 600; min-width: 36px; }
-    .att-time.out { color: #F87171; }
-    .vac-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
-    .vac-info { flex:1; }
-    .vac-name { font-size: 0.67rem; font-weight: 600; color: #E2E8F0; }
-    .vac-dates { font-size: 0.57rem; color: #4B5E8A; margin-top:2px; }
-    .nomina-foot { font-size:0.62rem; color:#4B5E8A; padding-top:7px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.06); }
-    .nomina-total { font-weight:700; color:#4ADE80; }
-    .dash-nav { display:flex; justify-content:center; gap:5px; padding:8px 0 12px; }
-    .dash-dot { width:5px; height:5px; border-radius:99px; background:rgba(255,255,255,0.15); cursor:pointer; transition:all .3s; }
-    .dash-dot.active { background:#6366F1; width:16px; }
-    .av-sm { width:22px; height:22px; border-radius:6px; font-size:0.54rem; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; flex-shrink:0; }
-    .dash-list { display: flex; flex-direction: column; gap: 7px; }
-    .list-item {
-      display: flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px;
-    }
-    .list-avatar {
-      width: 28px; height: 28px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.62rem; font-weight: 700; color: #fff; flex-shrink: 0;
-    }
-    .list-info { flex: 1; }
-    .list-name { font-size: 0.72rem; font-weight: 600; color: #E2E8F0; }
-    .list-role { font-size: 0.62rem; color: #4B5E8A; }
-    .list-badge { font-size: 0.58rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
-    .badge-green { background: rgba(74,222,128,0.15); color: #4ADE80; border: 1px solid rgba(74,222,128,0.2); }
-    .badge-blue  { background: rgba(96,165,250,0.15); color: #60A5FA; border: 1px solid rgba(96,165,250,0.2); }
-    .badge-amber { background: rgba(251,191,36,0.15); color: #FBBF24; border: 1px solid rgba(251,191,36,0.2); }
-
-    /* Floating badge on dashboard */
-    .float-badge {
-      position: absolute; bottom: -20px; left: -20px;
-      background: rgba(13,21,38,0.95); border: 1px solid rgba(74,222,128,0.3);
-      border-radius: 14px; padding: 12px 16px;
-      display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-    }
-    .float-badge-icon { font-size: 1.4rem; }
-    .float-badge-text { font-size: 0.72rem; color: #E2E8F0; font-weight: 600; }
-    .float-badge-text span { color: #4ADE80; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; TRUST BAR &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .trust-bar {
-      background: var(--navy2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.1rem 5%;
-      display: flex; align-items: center; justify-content: center;
-      gap: 3rem; flex-wrap: wrap;
-    }
-    .trust-pill {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 0.8rem; font-weight: 600; color: var(--gray);
-      white-space: nowrap;
-    }
-    .trust-pill-icon { font-size: 1rem; }
-    .trust-pill .check { color: #4ADE80; font-size: 0.75rem; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; STATS &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .stats-section {
-      background: var(--navy);
-      padding: 5rem 5%;
-      position: relative; overflow: hidden;
-    }
-    .stats-section::before {
-      content: "";
-      position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(99,102,241,0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .stats-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; text-align: center; }
-    .stats-label { font-size: 0.78rem; font-weight: 700; color: var(--indigo); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
-    .stats-title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: #fff; margin-bottom: 3rem; line-height: 1.2; }
-    .stats-title .grad { background: linear-gradient(135deg, #60A5FA, #A78BFA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-    .stat-box {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 18px; padding: 2rem 1.5rem; text-align: center;
-      transition: border-color .25s, box-shadow .25s;
-    }
-    .stat-box:hover { border-color: rgba(99,102,241,0.4); box-shadow: 0 0 30px rgba(99,102,241,0.15); }
-    .stat-box-value { font-size: 2.8rem; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 0.5rem; letter-spacing: -1px; }
-    .stat-box-value .unit { font-size: 1.5rem; color: var(--indigo); }
-    .stat-box-label { font-size: 0.83rem; color: var(--gray); font-weight: 500; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; FEATURES &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    #modulos { background: #F8FAFC; padding: 5rem 5%; }
-    .section-center { text-align: center; max-width: 640px; margin: 0 auto 3.5rem; }
-    .section-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700;
-      color: var(--indigo); background: #EEF2FF; border: 1px solid #C7D2FE;
-      padding: 5px 14px; border-radius: 99px; letter-spacing: 1px;
-      text-transform: uppercase; margin-bottom: 1rem;
-    }
-    h2.section-title {
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
-      font-weight: 800; color: #0F172A; line-height: 1.2; margin-bottom: 1rem;
-    }
-    h2.section-title span { background: linear-gradient(135deg, var(--blue), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    p.section-sub { font-size: 1.02rem; color: #64748B; line-height: 1.75; }
-    .features-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
-    }
-    .feature-card {
-      background: #fff; border: 1px solid #E2E8F0; border-radius: 18px;
-      padding: 2rem; transition: all .25s;
-      position: relative; overflow: hidden;
-      text-decoration: none; display: block; cursor: pointer; color: inherit;
-    }
-    .feature-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--indigo));
-      opacity: 0; transition: opacity .25s;
-    }
-    .feature-card:hover { border-color: #C7D2FE; box-shadow: 0 12px 40px rgba(99,102,241,0.1); transform: translateY(-4px); }
-    .feature-card:hover::before { opacity: 1; }
-    .feature-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; margin-bottom: 1.25rem;
-    }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem; }
-    .feature-card p  { font-size: 0.875rem; color: #64748B; line-height: 1.65; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; HOW IT WORKS &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    #como-funciona { background: var(--navy); padding: 5rem 5%; position: relative; overflow: hidden; }
-    #como-funciona::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(99,102,241,0.1) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    #como-funciona .section-center { position: relative; z-index: 1; }
-    #como-funciona .section-tag { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.3); color: #A5B4FC; }
-    #como-funciona h2.section-title { color: #fff; }
-    #como-funciona p.section-sub { color: var(--gray); }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
-    .step { text-align: center; }
-    .step-num {
-      width: 60px; height: 60px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff; font-size: 1.3rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.25rem;
-      box-shadow: 0 0 30px rgba(99,102,241,0.4);
-    }
-    .step h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
-    .step p  { font-size: 0.875rem; color: var(--gray); line-height: 1.65; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; SECURITY SECTION &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .security-section {
-      background: #fff; padding: 5rem 5%;
-      border-top: 1px solid #E2E8F0;
-    }
-    .security-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .security-visual {
-      background: linear-gradient(135deg, var(--navy2) 0%, #1A2744 100%);
-      border: 1px solid rgba(99,102,241,0.25);
-      border-radius: 24px; padding: 2.5rem;
-      position: relative; overflow: hidden;
-    }
-    .security-visual::before {
-      content: ""; position: absolute; top: -60px; right: -60px;
-      width: 200px; height: 200px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
-    }
-    .sec-title { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 1.5rem; }
-    .sec-items { display: flex; flex-direction: column; gap: 0.85rem; }
-    .sec-item {
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 16px;
-    }
-    .sec-item-icon { font-size: 1.3rem; }
-    .sec-item-text { flex: 1; }
-    .sec-item-title { font-size: 0.82rem; font-weight: 600; color: #E2E8F0; margin-bottom: 2px; }
-    .sec-item-desc { font-size: 0.73rem; color: #4B5E8A; }
-    .sec-item-check { color: #4ADE80; font-size: 1rem; font-weight: 700; }
-    .security-text { }
-    .security-text h2 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; color: #0F172A; margin-bottom: 1rem; line-height: 1.2; }
-    .security-text h2 span { background: linear-gradient(135deg, var(--blue), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .security-text p { font-size: 1rem; color: #64748B; line-height: 1.75; margin-bottom: 2rem; }
-    .security-checks { display: flex; flex-direction: column; gap: 0.85rem; }
-    .sec-check { display: flex; align-items: flex-start; gap: 10px; }
-    .sec-check-icon { width: 22px; height: 22px; border-radius: 50%; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: var(--indigo); font-weight: 800; flex-shrink: 0; margin-top: 2px; }
-    .sec-check h4 { font-size: 0.92rem; font-weight: 700; color: #0F172A; margin-bottom: 3px; }
-    .sec-check p { font-size: 0.83rem; color: #64748B; line-height: 1.6; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; PRICING &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    #precios { background: #F8FAFC; padding: 5rem 5%; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
-    .pricing-card {
-      background: #fff; border: 1.5px solid #E2E8F0; border-radius: 22px;
-      padding: 2rem; position: relative; transition: all .25s;
-    }
-    .pricing-card:hover { box-shadow: 0 12px 40px rgba(99,102,241,0.1); transform: translateY(-3px); }
-    .pricing-card.popular {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 1px var(--indigo), 0 20px 60px rgba(99,102,241,0.2);
-      background: linear-gradient(180deg, #FAFAFA 0%, #F5F3FF 100%);
-    }
-    .popular-badge {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff;
-      font-size: 0.68rem; font-weight: 700; padding: 4px 14px; border-radius: 99px;
-      white-space: nowrap; letter-spacing: 0.5px;
-    }
-    .pricing-card h3 { font-size: 1.1rem; font-weight: 700; color: #0F172A; margin-bottom: 0.35rem; }
-    .pricing-card .price-desc-top { font-size: 0.8rem; color: #64748B; margin-bottom: 0.75rem; }
-    .pricing-card .price { font-size: 2.8rem; font-weight: 900; color: var(--indigo); margin: 0.75rem 0 0.25rem; letter-spacing: -1px; }
-    .pricing-card .price span { font-size: 1rem; color: #94A3B8; font-weight: 500; letter-spacing: 0; }
-    .pricing-card .price-sub { font-size: 0.78rem; color: #94A3B8; margin-bottom: 1.5rem; }
-    .pricing-divider { height: 1px; background: #E2E8F0; margin-bottom: 1.5rem; }
-    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
-    .pricing-features li { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: #374151; }
-    .pricing-features li::before { content: "\2713"; color: var(--indigo); font-weight: 800; font-size: 0.8rem; }
-    .btn-plan {
-      display: block; text-align: center; padding: 0.85rem;
-      border-radius: 12px; font-size: 0.9rem; font-weight: 700;
-      text-decoration: none; transition: all .2s;
-    }
-    .btn-plan-primary {
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff; box-shadow: 0 4px 15px rgba(99,102,241,0.35);
-    }
-    .btn-plan-primary:hover { box-shadow: 0 8px 25px rgba(99,102,241,0.45); transform: translateY(-1px); }
-    .btn-plan-outline { border: 1.5px solid #E2E8F0; color: var(--indigo); }
-    .btn-plan-outline:hover { border-color: var(--indigo); background: #EEF2FF; }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; CTA BANNER &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    .cta-banner {
-      background: var(--navy);
-      padding: 6rem 5%; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .cta-banner::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(99,102,241,0.15) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .cta-banner-glow {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 600px; height: 300px; border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(99,102,241,0.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-banner-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-    .cta-banner h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 1rem; line-height: 1.15; letter-spacing: -0.5px; }
-    .cta-banner h2 .grad { background: linear-gradient(135deg, #60A5FA, #A78BFA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .cta-banner p  { font-size: 1.05rem; color: var(--gray); margin-bottom: 2.5rem; line-height: 1.7; }
-    .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-white {
-      background: #fff; color: var(--indigo);
-      padding: 0.9rem 2rem; border-radius: 10px;
-      font-size: 1rem; font-weight: 700; text-decoration: none;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      transition: all .2s;
-    }
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
-    .btn-outline-white {
-      border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);
-      padding: 0.9rem 2rem; border-radius: 10px;
-      font-size: 1rem; font-weight: 600; text-decoration: none;
-      transition: all .2s;
-    }
-    .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(255,255,255,0.05); }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; FOOTER &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    footer {
-      background: #040810;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 3rem 5% 2rem; color: var(--gray);
-    }
-    .footer-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; }
-    .footer-brand-icon {
-      width: 32px; height: 32px; border-radius: 7px;
-      object-fit: contain;
-    }
-    .footer-brand span { font-size: 1rem; font-weight: 800; color: #fff; }
-    .footer-brand span em { color: var(--indigo); font-style: normal; }
-    .footer-desc { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
-    .footer-col h4 { font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    .footer-col a { display: block; font-size: 0.85rem; color: #64748B; text-decoration: none; margin-bottom: 0.5rem; transition: color .2s; }
-    .footer-col a:hover { color: #fff; }
-    .footer-bottom {
-      max-width: 1200px; margin: 2rem auto 0;
-      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-bottom p { font-size: 0.8rem; color: #334155; }
-    .footer-badges { display: flex; gap: 1rem; }
-    .footer-badge {
-      font-size: 0.68rem; font-weight: 600; color: #4B5E8A;
-      border: 1px solid rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 99px;
-      display: flex; align-items: center; gap: 5px;
-    }
-
-    /* &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; RESPONSIVE &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .hero-visual { display: none; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); }
-      .security-inner { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
-      .trust-bar { gap: 1.5rem; }
-    }
-    @media (max-width: 600px) {
-      nav { padding: 0 4%; }
-      .nav-links { display: none; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 1rem; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .hero-badge { font-size: 0.72rem; }
-    }
-
-    /* Mobile hamburger menu */
-    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 2px; transition: all .3s; }
-    .nav-mobile-open { display: flex !important; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--navy2); padding: 1.5rem 5%; gap: 1rem; z-index: 999; border-top: 1px solid rgba(255,255,255,0.08); }
-    @media (max-width: 600px) {
-      .nav-hamburger { display: block; }
-    }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal RH — Sistema de Recursos Humanos en la Nube</title>
+<meta name="description" content="Portal RH centraliza asistencia, vacaciones, nómina, reclutamiento, entrenamientos y flotilla en una plataforma segura.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Portal RH">
+<meta property="og:title" content="Portal RH — Sistema de Recursos Humanos en la Nube"><meta property="og:description" content="Portal RH centraliza asistencia, vacaciones, nómina, reclutamiento, entrenamientos y flotilla en una plataforma segura.">
+<meta property="og:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg">
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--ink:#121417;--muted:#5b616b;--line:#e4e4e0;--bg:#fff;--soft:#f4f4f1;--ok:#12805c;--warn:#b26a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.logo img{width:30px;height:30px;border-radius:7px}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)} nav .links a{text-decoration:none} nav .links a.on{color:var(--ink);font-weight:600}
+.navr{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;padding:72px 0 80px;align-items:center}
+.hero h1,.ph1{font-size:60px;line-height:1.03;margin:18px 0 22px}
+.hero p{font-size:19px;color:var(--muted);max-width:470px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.demo,.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.22);background:#fff}
+.demo .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:#d6d6d2}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px;background:none;border:0;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.pane{display:none;padding:22px;min-height:320px}.pane.on{display:block}
+.clock{font-size:46px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.pill.ok{background:#e3f4ec;color:var(--ok)}.pill.warn{background:#fff1dc;color:var(--warn)}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-size:44px;line-height:1.08;margin:12px 0 18px;max-width:760px}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.grid3>div{padding:26px 26px 0 0}.grid3 h3{font-size:20px;margin-bottom:8px}.grid3 p{color:var(--muted);font-size:15px}
+.num{font-size:13px;color:var(--muted);margin-bottom:28px;display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;align-items:start}
+label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin:22px 0 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.result{background:var(--ink);color:#fff;border-radius:12px;padding:36px}
+.result .big{font-size:72px;line-height:1}.result small{color:#a9adb5;font-size:13px}
+.result .split{display:flex;gap:36px;margin-top:28px;padding-top:22px;border-top:1px solid #2c3036}
+.result .split b{font-size:26px;display:block;font-weight:500}
+.band{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ul.check{list-style:none;margin-top:22px}ul.check li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.mod:nth-child(even) .txt{order:2}
+.mod h3{font-size:34px;margin:10px 0 14px;line-height:1.1}
+.cardimg{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 25%;display:block}.cardin{padding:22px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--ink)}
+.plan{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
+.plan:last-child{border-right:0}
+.plan .pn{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan .pr{font-size:48px;margin:10px 0 2px}.plan .pr small{font-size:15px;color:var(--muted);font-family:inherit}
+.plan .ps{font-size:13px;color:var(--muted);margin-bottom:16px}
+.plan ul{list-style:none;margin-bottom:22px}.plan li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:4px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+footer{padding:70px 0 40px;border-top:1px solid var(--line)}
+.final{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}.final h2{margin:0}
+.fine{margin-top:50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fine a{text-decoration:none;margin-left:18px}
+@media(max-width:900px){.hero,.calc,.two,.mod{grid-template-columns:1fr}.mod:nth-child(even) .txt{order:0}.hero h1,.ph1{font-size:40px}h2{font-size:32px}.grid3{grid-template-columns:1fr}nav .links{display:none}.plan{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
+/* ── Tema D: azul Portal RH, sin estilo de revista ── */
+:root{--ink:#0F2A6B;--azul:#1E4FD8;--muted:#5C6470;--line:#E6E8EC;--soft:#F5F7FB}
+body{color:#1B1F24}
+.serif{font-family:inherit;font-weight:800;letter-spacing:-.01em;color:#0F2A6B}
+.btn{background:var(--azul);border-radius:8px}
+.btn.ghost{background:#fff;color:#0F2A6B;border:1px solid var(--line)}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--azul)}
+.hero h1,.ph1{font-size:44px;line-height:1.12}
+h2{font-size:32px;line-height:1.2}
+.result{background:#0F2A6B}
+.grid3{border-top-color:var(--line)}
+.logo{color:#0F2A6B}
+nav .links a.on{color:var(--azul)}
+.plan .pr{font-size:40px}
+.heroD{padding:56px 0 0;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.heroD h1{font-size:46px;line-height:1.12;max-width:760px}
+.heroD .sub{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 26px}
+.pantalla{margin-top:40px;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 40px -20px rgba(15,42,107,.35);background:#fff}
+.pantalla img,.captura img{display:block;width:100%}
+.bloque{padding:80px 0;border-top:1px solid var(--line)}.bloque.soft{background:var(--soft)}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}.fila.inv{grid-template-columns:7fr 5fr}.fila.inv .texto{order:2}
+.texto p{color:var(--muted);font-size:17px;margin-bottom:14px}.texto ul{margin:6px 0 0 18px;font-size:15.5px}.texto li{margin:6px 0}
+.captura{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -25px rgba(15,42,107,.35);background:#fff}
+.nota{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.franjaD{background:#0F2A6B;color:#fff;padding:70px 0}.franjaD .texto p{color:#C9D5F5}
+.carrusel{position:relative;aspect-ratio:1.6/1}
+.tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
+.tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.paso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.paso .ic{font-size:22px;margin-bottom:6px}.paso h3{font-size:16px;color:#0F2A6B;margin-bottom:6px}.paso p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
+.dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
+@media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
+</style>
 </head>
 <body>
+<div class="wrap"><nav>
+  <a class="logo" href="/"><img src="apple-touch-icon.png" alt="Portal RH">Portal RH</a>
+  <div class="links"><a href="/" class="on"><span data-es="Inicio" data-en="Home">Inicio</span></a><a href="/soluciones.html"><span data-es="Soluciones" data-en="Solutions">Soluciones</span></a><a href="/flotilla/"><span data-es="Flotilla" data-en="Fleet">Flotilla</span></a><a href="/contacto.html"><span data-es="Contacto" data-en="Contact">Contacto</span></a></div>
+  <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+  <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
+</nav></div>
+<section class="heroD"><div class="wrap">
+  <h1 class="serif"><span data-es="Recursos humanos simples, para empresas de cualquier tamaño." data-en="Simple HR software for companies of any size.">Recursos humanos simples, para empresas de cualquier tamaño.</span></h1>
+  <p class="sub"><span data-es="Empleados, nómina, vacaciones, asistencia y reclutamiento en un solo lugar. Lo usas desde la computadora y tus empleados desde el celular." data-en="Employees, payroll, time off, attendance and recruiting in one place. You use it on your computer; your team uses it on their phone.">Empleados, nómina, vacaciones, asistencia y reclutamiento en un solo lugar. Lo usas desde la computadora y tus empleados desde el celular.</span></p>
+  <div class="cta"><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20quiero%20ver%20Portal%20RH" target="_blank" rel="noopener"><span data-es="Escríbenos por WhatsApp" data-en="Message us on WhatsApp">Escríbenos por WhatsApp</span></a><a class="btn ghost" href="#calc"><span data-es="Calcular mi ahorro" data-en="Calculate my savings">Calcular mi ahorro</span></a></div>
+  <p class="hint" style="font-size:13px"><span data-es="Te lo enseñamos en una llamada de 20 minutos. Sin contrato de permanencia." data-en="We’ll show you in a 20-minute call. No lock-in contract.">Te lo enseñamos en una llamada de 20 minutos. Sin contrato de permanencia.</span></p>
+  <div class="pantalla"><img src="images/app/inicio.jpg" alt="Portal RH"></div>
+</div></section>
 
-<!-- &#9472;&#9472; NAV &#9472;&#9472; -->
-<nav>
-  <a href="/" class="nav-logo">
-    <img src="apple-touch-icon.png" alt="Portal RH" class="nav-logo-icon" />
-    <span>Portal<em>RH</em></span>
-  </a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Men&#250;" onclick="var m=document.getElementById('navMenu');m.classList.toggle('nav-mobile-open')">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-links" id="navMenu">
-    <a href="#modulos" onclick="document.getElementById('navMenu').classList.remove('nav-mobile-open')">M&#243;dulos</a>
-    <a href="#como-funciona" onclick="document.getElementById('navMenu').classList.remove('nav-mobile-open')">C&#243;mo funciona</a>
-    <a href="soluciones.html">Soluciones</a>
-    <a href="#precios" onclick="document.getElementById('navMenu').classList.remove('nav-mobile-open')">Precios</a>
-    <a href="contacto.html">Contacto</a>
-    <a href="#precios" class="btn-nav" onclick="document.getElementById('navMenu').classList.remove('nav-mobile-open')">Solicitar demo</a>
+<section class="bloque"><div class="wrap fila">
+  <div class="texto">
+    <h2 class="serif"><span data-es="Cada empresa lo ve como suyo" data-en="Every company sees it as its own">Cada empresa lo ve como suyo</span></h2>
+    <p><span data-es="El portal toma el logo y los colores de cada cliente: la pantalla de entrada, el menú, los botones y los reportes. Y cada empresa tiene su propia dirección: tuempresa.portal-hr.com." data-en="The portal takes each client’s logo and colors: the sign-in page, menu, buttons and reports. And each company gets its own address: yourcompany.portal-hr.com.">El portal toma el logo y los colores de cada cliente: la pantalla de entrada, el menú, los botones y los reportes. Y cada empresa tiene su propia dirección: tuempresa.portal-hr.com.</span></p>
+    <div class="dots" id="dots"></div>
   </div>
-</nav>
-
-<!-- &#9472;&#9472; HERO &#9472;&#9472; -->
-<section class="hero">
-  <div class="glow-1"></div>
-  <div class="glow-2"></div>
-  <div class="hero-inner">
-
-    <!-- Left: text -->
-    <div class="hero-text">
-      <div class="hero-badge">
-        <span></span>
-        Sistema de RH en la Nube &#183; Rep&#250;blica Dominicana
-      </div>
-      <h1>Gestiona tu equipo<br/><span class="grad">de forma inteligente</span></h1>
-      <p>Portal RH centraliza asistencia, vacaciones, n&#243;mina, capacitaci&#243;n y desempe&#241;o en una sola plataforma. Menos papeleo, m&#225;s control, m&#225;s tiempo para lo que importa.</p>
-      <div class="hero-cta">
-        <a href="contacto.html" class="btn-primary">Solicitar demo gratuita</a>
-        <a href="#modulos" class="btn-ghost">Ver m&#243;dulos &#8594;</a>
-      </div>
-      <div class="trust-row">
-        <div class="trust-item">
-          <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.73l-4 3.9.94 5.5L10 13.77 5.06 16.13 6 10.63 2 6.73l5.61-.89L10 1z"/></svg>
-          Ley 172-13 RD
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
-          Encriptaci&#243;n SSL
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
-          Respaldo diario
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-          99.9% uptime
-        </div>
-      </div>
-    </div>
-
-    <!-- Right: dark dashboard mockup -->
-    <div class="hero-visual">
-      <div class="dash-glow"></div>
-      <div class="hero-dashboard">
-        <div class="dash-topbar">
-          <div class="dash-dots">
-            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-          </div>
-          <div class="dash-tabs">
-            <div class="dash-tab active">Dashboard</div>
-            <div class="dash-tab">Empleados</div>
-            <div class="dash-tab">N&#243;mina</div>
-          </div>
-          <div style="font-size:0.65rem;color:#4B5E8A;font-weight:600">Marzo 2026</div>
-        </div>
-        <div class="dash-body">
-          <div class="dash-screens">
-
-            <!-- Screen 0: Dashboard principal -->
-            <div class="dash-screen active" id="dscreen-0">
-              <div class="dash-stats">
-                <div class="stat-card">
-                  <div class="stat-label">Equipo activo</div>
-                  <div class="stat-value">142</div>
-                  <div class="stat-sub">&#8593; +4 este mes</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-label">Masa salarial</div>
-                  <div class="stat-value" style="font-size:1.1rem">$284k</div>
-                  <div class="stat-sub">&#8593; listo a pagar</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-label">Asistencia hoy</div>
-                  <div class="stat-value">96<span style="font-size:.7rem;color:#4B5E8A">%</span></div>
-                  <div class="stat-sub warn">3 ausentes</div>
-                </div>
-              </div>
-              <div class="dash-list">
-                <div class="list-item">
-                  <div class="list-avatar" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">JM</div>
-                  <div class="list-info"><div class="list-name">Juan Mart&#237;nez</div><div class="list-role">Gerente &#183; Ventas</div></div>
-                  <div class="list-badge badge-green">Activo</div>
-                </div>
-                <div class="list-item">
-                  <div class="list-avatar" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">AP</div>
-                  <div class="list-info"><div class="list-name">Ana P&#233;rez</div><div class="list-role">Analista &#183; RRHH</div></div>
-                  <div class="list-badge badge-amber">Vacaciones</div>
-                </div>
-                <div class="list-item">
-                  <div class="list-avatar" style="background:linear-gradient(135deg,#10B981,#059669)">ML</div>
-                  <div class="list-info"><div class="list-name">Mar&#237;a L&#243;pez</div><div class="list-role">Contadora &#183; Finanzas</div></div>
-                  <div class="list-badge badge-blue">N&#243;mina OK</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Screen 1: Gesti&#243;n de Empleados -->
-            <div class="dash-screen" id="dscreen-1">
-              <div class="dash-toolbar">
-                <div class="dash-search-bar">&#128269; Buscar empleado...</div>
-                <div class="dash-btn-xs">+ Nuevo empleado</div>
-              </div>
-              <table class="dash-table">
-                <thead><tr><th>Empleado</th><th>Cargo</th><th>Depto.</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr>
-                    <td><div style="display:flex;align-items:center;gap:5px"><div class="av-sm" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">JM</div>Juan Mart&#237;nez</div></td>
-                    <td>Gerente</td><td>Ventas</td>
-                    <td><div class="list-badge badge-green">Activo</div></td>
-                  </tr>
-                  <tr>
-                    <td><div style="display:flex;align-items:center;gap:5px"><div class="av-sm" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">AP</div>Ana P&#233;rez</div></td>
-                    <td>Analista RH</td><td>RRHH</td>
-                    <td><div class="list-badge badge-amber">Vacaciones</div></td>
-                  </tr>
-                  <tr>
-                    <td><div style="display:flex;align-items:center;gap:5px"><div class="av-sm" style="background:linear-gradient(135deg,#10B981,#059669)">ML</div>Mar&#237;a L&#243;pez</div></td>
-                    <td>Contadora</td><td>Finanzas</td>
-                    <td><div class="list-badge badge-blue">Activa</div></td>
-                  </tr>
-                  <tr>
-                    <td><div style="display:flex;align-items:center;gap:5px"><div class="av-sm" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">CR</div>Carlos Reyes</div></td>
-                    <td>Dev. Frontend</td><td>Tecnolog&#237;a</td>
-                    <td><div class="list-badge badge-green">Activo</div></td>
-                  </tr>
-                </tbody>
-              </table>
-              <div style="font-size:0.57rem;color:#4B5E8A;margin-top:7px">142 empleados &#183; P&#225;gina 1 de 10</div>
-            </div>
-
-            <!-- Screen 2: N&#243;mina -->
-            <div class="dash-screen" id="dscreen-2">
-              <div class="dash-toolbar">
-                <div style="font-size:0.67rem;font-weight:700;color:#E2E8F0">N&#243;mina &#183; Abril 2026</div>
-                <div style="font-size:0.58rem;color:#FBBF24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);border-radius:5px;padding:3px 7px">En preparaci&#243;n</div>
-                <div class="dash-btn-xs" style="margin-left:auto">Procesar &#8594;</div>
-              </div>
-              <table class="dash-table">
-                <thead><tr><th>Empleado</th><th>Salario</th><th>TSS</th><th>ISR</th><th>Neto</th></tr></thead>
-                <tbody>
-                  <tr>
-                    <td>Juan Mart&#237;nez</td><td>$45,000</td>
-                    <td><span style="color:#F87171">-$3,825</span></td>
-                    <td><span style="color:#F87171">-$2,100</span></td>
-                    <td><span style="color:#4ADE80">$39,075</span></td>
-                  </tr>
-                  <tr>
-                    <td>Ana P&#233;rez</td><td>$32,000</td>
-                    <td><span style="color:#F87171">-$2,720</span></td>
-                    <td><span style="color:#F87171">-$980</span></td>
-                    <td><span style="color:#4ADE80">$28,300</span></td>
-                  </tr>
-                  <tr>
-                    <td>Mar&#237;a L&#243;pez</td><td>$38,500</td>
-                    <td><span style="color:#F87171">-$3,272</span></td>
-                    <td><span style="color:#F87171">-$1,540</span></td>
-                    <td><span style="color:#4ADE80">$33,688</span></td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="nomina-foot">
-                <span>12 empleados incluidos</span>
-                <span class="nomina-total">Total neto: $284,400</span>
-              </div>
-            </div>
-
-            <!-- Screen 3: Asistencia -->
-            <div class="dash-screen" id="dscreen-3">
-              <div style="font-size:0.65rem;font-weight:700;color:#E2E8F0;margin-bottom:8px">Hoy &#183; Viernes 4 Abril 2026</div>
-              <div class="dash-mini-stats">
-                <div class="mini-stat"><div class="mini-stat-v g">38</div><div class="mini-stat-l">Presentes</div></div>
-                <div class="mini-stat"><div class="mini-stat-v r">3</div><div class="mini-stat-l">Ausentes</div></div>
-                <div class="mini-stat"><div class="mini-stat-v a">5</div><div class="mini-stat-l">Tardanzas</div></div>
-                <div class="mini-stat"><div class="mini-stat-v" style="font-size:.85rem">96%</div><div class="mini-stat-l">Asistencia</div></div>
-              </div>
-              <div class="att-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">JM</div>
-                <div class="list-info"><div class="list-name">Juan Mart&#237;nez</div></div>
-                <div class="att-time">08:02</div>
-                <span style="font-size:0.55rem;color:#4B5E8A">&#8594;</span>
-                <div class="att-time out">&#8212;</div>
-                <div class="list-badge badge-green">Presente</div>
-              </div>
-              <div class="att-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#10B981,#059669)">ML</div>
-                <div class="list-info"><div class="list-name">Mar&#237;a L&#243;pez</div></div>
-                <div class="att-time">08:47</div>
-                <span style="font-size:0.55rem;color:#4B5E8A">&#8594;</span>
-                <div class="att-time out">&#8212;</div>
-                <div class="list-badge badge-amber">Tardanza</div>
-              </div>
-              <div class="att-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">CR</div>
-                <div class="list-info"><div class="list-name">Carlos Reyes</div></div>
-                <div class="att-time" style="color:#4B5E8A">&#8212;</div>
-                <span style="font-size:0.55rem;color:#4B5E8A">&#8594;</span>
-                <div class="att-time out" style="color:#4B5E8A">&#8212;</div>
-                <div class="list-badge" style="background:rgba(248,113,113,.15);color:#F87171;border:1px solid rgba(248,113,113,.2)">Ausente</div>
-              </div>
-            </div>
-
-            <!-- Screen 4: Vacaciones -->
-            <div class="dash-screen" id="dscreen-4">
-              <div class="dash-toolbar">
-                <div style="font-size:0.67rem;font-weight:700;color:#E2E8F0">Solicitudes de vacaciones</div>
-                <div class="list-badge badge-amber" style="font-size:0.58rem">3 pendientes</div>
-              </div>
-              <div class="vac-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);width:26px;height:26px;border-radius:7px">CG</div>
-                <div class="vac-info">
-                  <div class="vac-name">Carlos Garc&#237;a &#183; 7 d&#237;as</div>
-                  <div class="vac-dates">15 Abr &#8212; 22 Abr 2026</div>
-                </div>
-                <div class="list-badge badge-amber">Pendiente</div>
-              </div>
-              <div class="vac-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#10B981,#059669);width:26px;height:26px;border-radius:7px">LS</div>
-                <div class="vac-info">
-                  <div class="vac-name">Laura Soto &#183; 5 d&#237;as</div>
-                  <div class="vac-dates">1 May &#8212; 5 May 2026</div>
-                </div>
-                <div class="list-badge badge-green">Aprobada &#10003;</div>
-              </div>
-              <div class="vac-row">
-                <div class="av-sm" style="background:linear-gradient(135deg,#F59E0B,#EF4444);width:26px;height:26px;border-radius:7px">PR</div>
-                <div class="vac-info">
-                  <div class="vac-name">Pedro Ruiz &#183; 1 d&#237;a</div>
-                  <div class="vac-dates">10 Abr 2026</div>
-                </div>
-                <div class="list-badge" style="background:rgba(248,113,113,.15);color:#F87171;border:1px solid rgba(248,113,113,.2)">Rechazada</div>
-              </div>
-              <div style="font-size:0.57rem;color:#4B5E8A;margin-top:7px">Promedio disponible: 11.4 d&#237;as por empleado</div>
-            </div>
-
-          </div><!-- /dash-screens -->
-
-          <!-- Navigation dots -->
-          <div class="dash-nav">
-            <div class="dash-dot active" onclick="goToScreen(0)"></div>
-            <div class="dash-dot" onclick="goToScreen(1)"></div>
-            <div class="dash-dot" onclick="goToScreen(2)"></div>
-            <div class="dash-dot" onclick="goToScreen(3)"></div>
-            <div class="dash-dot" onclick="goToScreen(4)"></div>
-          </div>
-
-        </div><!-- /dash-body -->
-      </div>
-      <div class="float-badge">
-        <div class="float-badge-icon">&#128274;</div>
-        <div class="float-badge-text">Datos encriptados<br/><span>Cumple Ley 172-13</span></div>
-      </div>
-    </div>
-
+  <div class="carrusel" id="carrusel">
+    <figure class="tarjeta on"><div class="captura"><img src="images/app/tarjeta-login.jpg" alt=""></div><figcaption><b>Verdemar Alimentos</b> · <span data-es="pantalla de entrada" data-en="sign-in page">pantalla de entrada</span></figcaption></figure>
+    <figure class="tarjeta"><div class="captura"><img src="images/app/tarjeta-asistencia.jpg" alt=""></div><figcaption><b>Logística del Caribe</b> · <span data-es="marcar asistencia" data-en="clock in">marcar asistencia</span></figcaption></figure>
+    <figure class="tarjeta"><div class="captura"><img src="images/app/tarjeta-vacante.jpg" alt=""></div><figcaption><b>Constructora Altamira</b> · <span data-es="nueva vacante con IA" data-en="new job post with AI">nueva vacante con IA</span></figcaption></figure>
   </div>
-</section>
+</div></section>
 
-<!-- &#9472;&#9472; TRUST BAR &#9472;&#9472; -->
-<div class="trust-bar">
-  <div class="trust-pill"><span class="trust-pill-icon">&#128272;</span>Cifrado TLS 1.3 <span class="check">&#10003;</span></div>
-  <div class="trust-pill"><span class="trust-pill-icon">&#127465;&#127476;</span>Ley 172-13 Privacidad <span class="check">&#10003;</span></div>
-  <div class="trust-pill"><span class="trust-pill-icon">&#9729;&#65039;</span>Hospedado en la nube <span class="check">&#10003;</span></div>
-  <div class="trust-pill"><span class="trust-pill-icon">&#128190;</span>Respaldo autom&#225;tico diario <span class="check">&#10003;</span></div>
-  <div class="trust-pill"><span class="trust-pill-icon">&#128737;&#65039;</span>Acceso por roles y permisos <span class="check">&#10003;</span></div>
-  <div class="trust-pill"><span class="trust-pill-icon">&#9889;</span>99.9% disponibilidad <span class="check">&#10003;</span></div>
-</div>
-
-<!-- &#9472;&#9472; STATS &#9472;&#9472; -->
-<section class="stats-section">
-  <div class="stats-inner">
-    <div class="stats-label">Portal RH en n&#250;meros</div>
-    <h2 class="stats-title">Una plataforma en la que las<br/><span class="grad">empresas dominicanas conf&#237;an</span></h2>
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-box-value">12<span class="unit">+</span></div>
-        <div class="stat-box-label">M&#243;dulos integrados</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-value">100<span class="unit">%</span></div>
-        <div class="stat-box-label">En la nube &#183; Sin instalaci&#243;n</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-value">24<span class="unit">h</span></div>
-        <div class="stat-box-label">Soporte t&#233;cnico disponible</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-value">0<span class="unit">$</span></div>
-        <div class="stat-box-label">Costo de implementaci&#243;n</div>
-      </div>
+<section class="bloque soft"><div class="wrap fila">
+  <div class="texto"><h2 class="serif"><span data-es="Tu personal, ordenado" data-en="Your team, organized">Tu personal, ordenado</span></h2><p><span data-es="Cada empleado con su ficha: puesto, salario, fecha de ingreso, contrato y documentos. Lo encuentras en segundos y lo exportas a Excel cuando lo necesites." data-en="Every employee with their file: position, salary, start date, contract and documents. Find anyone in seconds and export to Excel when you need it.">Cada empleado con su ficha: puesto, salario, fecha de ingreso, contrato y documentos. Lo encuentras en segundos y lo exportas a Excel cuando lo necesites.</span></p><ul><li><span data-es="Importa tu lista de empleados desde Excel" data-en="Import your employee list from Excel">Importa tu lista de empleados desde Excel</span></li><li><span data-es="Organigrama y departamentos" data-en="Org chart and departments">Organigrama y departamentos</span></li><li><span data-es="Cada empleado tiene su propio portal" data-en="Every employee gets their own portal">Cada empleado tiene su propio portal</span></li></ul></div>
+  <div><div class="captura"><img src="images/app/empleados.jpg" alt="" loading="lazy"></div><p class="nota"><span data-es="Pantalla real del sistema. Los nombres son de ejemplo." data-en="Real screen from the system. Names are examples.">Pantalla real del sistema. Los nombres son de ejemplo.</span></p></div>
+</div></section>
+<section class="bloque"><div class="wrap">
+  <div class="fila inv">
+    <div class="texto">
+      <h2 class="serif"><span data-es="Recluta con la ayuda de la IA" data-en="Hire with AI on your side">Recluta con la ayuda de la IA</span></h2>
+      <p><span data-es="Desde que publicas la vacante hasta el primer día del empleado, todo pasa en el mismo lugar. La IA hace el trabajo pesado y tú tomas las decisiones." data-en="From posting the job to the new hire’s first day, everything happens in one place. AI does the heavy lifting; you make the decisions.">Desde que publicas la vacante hasta el primer día del empleado, todo pasa en el mismo lugar. La IA hace el trabajo pesado y tú tomas las decisiones.</span></p>
     </div>
+    <div><div class="captura"><img src="images/app/reclutamiento.jpg" alt="" loading="lazy"></div></div>
   </div>
-</section>
-
-<!-- &#9472;&#9472; FEATURES &#9472;&#9472; -->
-<section id="modulos">
-  <div class="section-center">
-    <div class="section-tag">M&#243;dulos</div>
-    <h2 class="section-title">Todo lo que tu equipo de<br/><span>Recursos Humanos necesita</span></h2>
-    <p class="section-sub">Cada m&#243;dulo est&#225; dise&#241;ado para simplificar el trabajo diario de RH &#8212; sin hojas de c&#225;lculo, sin papeles, sin complicaciones.</p>
+  <div class="pasos">
+    <div class="paso"><div class="ic">✍️</div><h3><span data-es="Escribe la vacante" data-en="Write the job post">Escribe la vacante</span></h3><p><span data-es="Pones el puesto, horario y sueldo. La IA redacta la descripción, los requisitos y las preguntas para filtrar." data-en="Enter the role, schedule and pay. AI writes the description, requirements and screening questions.">Pones el puesto, horario y sueldo. La IA redacta la descripción, los requisitos y las preguntas para filtrar.</span></p></div><div class="paso"><div class="ic">📥</div><h3><span data-es="Recibe aplicaciones" data-en="Receive applications">Recibe aplicaciones</span></h3><p><span data-es="Compartes el enlace por WhatsApp o redes. Cada candidato llega con su CV y recibe un correo de confirmación." data-en="Share the link on WhatsApp or social media. Every candidate arrives with a résumé and gets a confirmation email.">Compartes el enlace por WhatsApp o redes. Cada candidato llega con su CV y recibe un correo de confirmación.</span></p></div><div class="paso"><div class="ic">⚡</div><h3><span data-es="HireRank ordena" data-en="HireRank ranks">HireRank ordena</span></h3><p><span data-es="La IA lee cada CV y te da un ranking con puntaje, fortalezas y preocupaciones. Lo exportas a Excel o PDF." data-en="AI reads every résumé and ranks candidates with a score, strengths and concerns. Export it to Excel or PDF.">La IA lee cada CV y te da un ranking con puntaje, fortalezas y preocupaciones. Lo exportas a Excel o PDF.</span></p></div><div class="paso"><div class="ic">💬</div><h3><span data-es="Entrevista inicial" data-en="First-round interview">Entrevista inicial</span></h3><p><span data-es="Le envías al candidato un enlace y la IA le hace una entrevista por chat. Recibes un reporte con puntaje y recomendación." data-en="Send the candidate a link and AI runs a chat interview. You get a report with a score and a recommendation.">Le envías al candidato un enlace y la IA le hace una entrevista por chat. Recibes un reporte con puntaje y recomendación.</span></p></div><div class="paso"><div class="ic">✉️</div><h3><span data-es="Responde a todos" data-en="Reply to everyone">Responde a todos</span></h3><p><span data-es="Invitas a entrevista con fecha y enlace, o envías el “no seleccionado” a varios a la vez, cada uno con su nombre." data-en="Invite to an interview with date and link, or send “not selected” to many at once, each with their name.">Invitas a entrevista con fecha y enlace, o envías el “no seleccionado” a varios a la vez, cada uno con su nombre.</span></p></div><div class="paso"><div class="ic">✅</div><h3><span data-es="Verifica y contrata" data-en="Verify and hire">Verifica y contrata</span></h3><p><span data-es="Con la autorización del candidato registras su verificación de antecedentes. Al contratar, se crea su perfil de empleado." data-en="With the candidate’s consent you log their background check. When you hire, their employee profile is created.">Con la autorización del candidato registras su verificación de antecedentes. Al contratar, se crea su perfil de empleado.</span></p></div>
   </div>
-  <div class="features-grid">
-    <a class="feature-card" href="soluciones.html#gestion-empleados">
-      <div class="feature-icon">&#128101;</div>
-      <h3>Gesti&#243;n de empleados</h3>
-      <p>Expediente digital completo: datos personales, documentos, historial, contratos y accesos desde un solo lugar.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#asistencia">
-      <div class="feature-icon">&#128197;</div>
-      <h3>Control de asistencia</h3>
-      <p>Registra entradas, salidas, ausencias y tardanzas. Genera reportes con un clic. Cumple con la Ley 16-92.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#vacaciones">
-      <div class="feature-icon">&#127796;</div>
-      <h3>Gesti&#243;n de vacaciones</h3>
-      <p>Flujo completo: solicitud, aprobaci&#243;n y seguimiento. Los empleados ven su saldo desde su portal personal.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#nomina">
-      <div class="feature-icon">&#128176;</div>
-      <h3>N&#243;mina</h3>
-      <p>C&#225;lculo autom&#225;tico de salarios, bonificaciones, deducciones y TSS. Exporta en formatos para bancos locales.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#evaluacion">
-      <div class="feature-icon">&#128200;</div>
-      <h3>Evaluaci&#243;n de desempe&#241;o</h3>
-      <p>Evaluaciones 360&#176;, metas y retroalimentaci&#243;n. Identifica talento y toma decisiones con datos.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#capacitacion">
-      <div class="feature-icon">&#127891;</div>
-      <h3>Capacitaci&#243;n</h3>
-      <p>Asigna cursos, rastrea avances y certifica a tu equipo. Todo en la plataforma sin herramientas externas.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#reconocimientos">
-      <div class="feature-icon">&#127942;</div>
-      <h3>Reconocimientos</h3>
-      <p>Premios y reconocimientos que motivan a tu equipo. Empleado del mes, mejor desempe&#241;o y m&#225;s.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#reclutamiento">
-      <div class="feature-icon">&#128203;</div>
-      <h3>Vacantes Internas y Externas</h3>
-      <p>Publica vacantes dentro y fuera de tu organizaci&#243;n. Gestiona candidatos y formaliza contrataciones.</p>
-    </a>
-    <a class="feature-card" href="soluciones.html#gestion-empleados">
-      <div class="feature-icon">&#128241;</div>
-      <h3>Portal del empleado</h3>
-      <p>Cada colaborador tiene su propio acceso para ver recibos, solicitar vacaciones y actualizar sus datos.</p>
-    </a>
+</div></section>
+<section class="bloque soft"><div class="wrap fila">
+  <div class="texto"><h2 class="serif"><span data-es="La asistencia, sin hojas de firma" data-en="Attendance without sign-in sheets">La asistencia, sin hojas de firma</span></h2><p><span data-es="Tus empleados marcan desde el celular. Ves quién llegó, quién falta y las tardanzas del día, y si alguien corrige una hora queda registrada la real." data-en="Your team clocks in from their phone. See who arrived, who’s missing and who was late, and if someone edits a time, the real one is kept.">Tus empleados marcan desde el celular. Ves quién llegó, quién falta y las tardanzas del día, y si alguien corrige una hora queda registrada la real.</span></p><ul><li><span data-es="Importa las marcaciones de tu reloj" data-en="Import punches from your time clock">Importa las marcaciones de tu reloj</span></li><li><span data-es="Reporte en Excel y PDF con tu logo" data-en="Excel and PDF report with your logo">Reporte en Excel y PDF con tu logo</span></li><li><span data-es="Almuerzo manual o automático" data-en="Manual or automatic lunch break">Almuerzo manual o automático</span></li></ul></div>
+  <div><div class="captura"><img src="images/app/asistencia.jpg" alt="" loading="lazy"></div></div>
+</div></section>
+
+<section class="bloque"><div class="wrap">
+  <h2 class="serif"><span data-es="Y todo lo demás que hoy haces en papel" data-en="And everything else you still do on paper">Y todo lo demás que hoy haces en papel</span></h2>
+  <p class="lead"><span data-es="Activa solo lo que tu empresa necesita. Todo comparte la misma lista de empleados." data-en="Turn on only what you need. Everything shares the same employee list.">Activa solo lo que tu empresa necesita. Todo comparte la misma lista de empleados.</span></p>
+  <div class="chips"><span><span data-es="Nómina semanal, quincenal o mensual" data-en="Weekly, bi-weekly or monthly payroll">Nómina semanal, quincenal o mensual</span></span><span><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></span><span><span data-es="Entrenamientos con evaluación" data-en="Training with assessments">Entrenamientos con evaluación</span></span><span><span data-es="Evaluación de desempeño" data-en="Performance reviews">Evaluación de desempeño</span></span><span><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></span><span><span data-es="Terminaciones" data-en="Terminations">Terminaciones</span></span><span><span data-es="Comunicados al personal" data-en="Company announcements">Comunicados al personal</span></span><span><span data-es="Documentos del empleado" data-en="Employee documents">Documentos del empleado</span></span></div>
+  <div class="cta"><a class="btn ghost" href="/soluciones.html"><span data-es="Ver todos los módulos" data-en="See all modules">Ver todos los módulos</span></a></div>
+</div></section>
+
+<section class="franjaD"><div class="wrap fila inv">
+  <div class="texto">
+    <h2 class="serif" style="color:#fff"><span data-es="¿Tienes vehículos o choferes?" data-en="Do you have vehicles or drivers?">¿Tienes vehículos o choferes?</span></h2>
+    <p><span data-es="Portal Fleet lleva el historial de cada unidad: quién la usa, kilometraje, mantenimiento, seguro e incidentes. Te avisa cuando algo está por vencer." data-en="Portal Fleet keeps each unit’s history: who uses it, mileage, maintenance, insurance and incidents. It alerts you before anything expires.">Portal Fleet lleva el historial de cada unidad: quién la usa, kilometraje, mantenimiento, seguro e incidentes. Te avisa cuando algo está por vencer.</span></p>
+    <a class="btn ghost" href="/flotilla/" style="margin-top:8px"><span data-es="Conocer Portal Fleet" data-en="Explore Portal Fleet">Conocer Portal Fleet</span></a>
   </div>
-</section>
+  <div class="captura"><img src="images/app/flotilla.jpg" alt="" loading="lazy"></div>
+</div></section>
 
-<!-- &#9472;&#9472; HOW IT WORKS &#9472;&#9472; -->
-<section id="como-funciona">
-  <div class="section-center">
-    <div class="section-tag">C&#243;mo funciona</div>
-    <h2 class="section-title" style="color:#fff">En marcha en <span>menos de un d&#237;a</span></h2>
-    <p class="section-sub">Sin servidores, sin instalaciones, sin IT. Solo acceso inmediato desde cualquier dispositivo.</p>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <h3>Creamos tu cuenta</h3>
-      <p>Configuramos tu empresa con tu logo, colores y accesos en minutos. Sin formularios complicados.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <h3>Importas tus empleados</h3>
-      <p>Sube tu lista de empleados desde Excel o reg&#237;stralos uno a uno. Nosotros te guiamos.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <h3>Tu equipo accede</h3>
-      <p>Cada empleado recibe sus credenciales y puede acceder desde cualquier dispositivo de inmediato.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <h3>T&#250; tienes el control</h3>
-      <p>Dashboard en tiempo real, reportes autom&#225;ticos y alertas. Todo lo que necesitas en un solo lugar.</p>
-    </div>
-  </div>
-</section>
-
-<!-- &#9472;&#9472; SECURITY &#9472;&#9472; -->
-<section class="security-section">
-  <div class="security-inner">
-    <div class="security-visual">
-      <div class="sec-title">&#128274; Seguridad de nivel empresarial</div>
-      <div class="sec-items">
-        <div class="sec-item">
-          <div class="sec-item-icon">&#128272;</div>
-          <div class="sec-item-text">
-            <div class="sec-item-title">Cifrado de extremo a extremo</div>
-            <div class="sec-item-desc">TLS 1.3 en tr&#225;nsito &#183; AES-256 en reposo</div>
-          </div>
-          <div class="sec-item-check">&#10003;</div>
-        </div>
-        <div class="sec-item">
-          <div class="sec-item-icon">&#127465;&#127476;</div>
-          <div class="sec-item-text">
-            <div class="sec-item-title">Cumplimiento Ley 172-13</div>
-            <div class="sec-item-desc">Ley de Protecci&#243;n de Datos Personales de RD</div>
-          </div>
-          <div class="sec-item-check">&#10003;</div>
-        </div>
-        <div class="sec-item">
-          <div class="sec-item-icon">&#128100;</div>
-          <div class="sec-item-text">
-            <div class="sec-item-title">Control de acceso por roles</div>
-            <div class="sec-item-desc">Admin &#183; Gerente &#183; Empleado &#8212; cada uno ve solo lo que le corresponde</div>
-          </div>
-          <div class="sec-item-check">&#10003;</div>
-        </div>
-        <div class="sec-item">
-          <div class="sec-item-icon">&#128190;</div>
-          <div class="sec-item-text">
-            <div class="sec-item-title">Respaldo autom&#225;tico diario</div>
-            <div class="sec-item-desc">Copias de seguridad en m&#250;ltiples ubicaciones en la nube</div>
-          </div>
-          <div class="sec-item-check">&#10003;</div>
-        </div>
-        <div class="sec-item">
-          <div class="sec-item-icon">&#128202;</div>
-          <div class="sec-item-text">
-            <div class="sec-item-title">Registro de auditor&#237;a completo</div>
-            <div class="sec-item-desc">Cada cambio queda registrado: qui&#233;n, cu&#225;ndo y qu&#233; modific&#243;</div>
-          </div>
-          <div class="sec-item-check">&#10003;</div>
-        </div>
-      </div>
-    </div>
-    <div class="security-text">
-      <div class="section-tag">Seguridad & Privacidad</div>
-      <h2>Tus datos de RH<br/><span>siempre protegidos</span></h2>
-      <p>La informaci&#243;n de tus empleados es lo m&#225;s sensible que maneja tu empresa. Construimos Portal RH con seguridad como prioridad, no como a&#241;adido.</p>
-      <div class="security-checks">
-        <div class="sec-check">
-          <div class="sec-check-icon">&#10003;</div>
-          <div>
-            <h4>Datos almacenados en la nube segura</h4>
-            <p>Infraestructura redundante con 99.9% de disponibilidad garantizada.</p>
-          </div>
-        </div>
-        <div class="sec-check">
-          <div class="sec-check-icon">&#10003;</div>
-          <div>
-            <h4>Sin acceso de terceros a tus datos</h4>
-            <p>Tu informaci&#243;n es tuya. No la vendemos ni la compartimos con nadie.</p>
-          </div>
-        </div>
-        <div class="sec-check">
-          <div class="sec-check-icon">&#10003;</div>
-          <div>
-            <h4>Exporta o elimina tus datos cuando quieras</h4>
-            <p>Control total sobre tu informaci&#243;n en todo momento.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- &#9472;&#9472; PRICING &#9472;&#9472; -->
-<section id="precios">
-  <div class="section-center">
-    <div class="section-tag">Precios</div>
-    <h2 class="section-title">Planes para cada<br/><span>tama&#241;o de empresa</span></h2>
-    <p class="section-sub">Sin contratos de un a&#241;o. Sin costos ocultos. Comienza con el plan que necesitas hoy.</p>
-  </div>
-  <div class="pricing-grid">
-    <div class="pricing-card">
-      <h3>Starter</h3>
-      <div class="price-desc-top">Empresas peque&#241;as que arrancan</div>
-      <div class="price">$49<span>/mes</span></div>
-      <div class="price-sub">Hasta 15 empleados &#183; 1 admin</div>
-      <div class="pricing-divider"></div>
-      <ul class="pricing-features">
-        <li>Gesti&#243;n de empleados</li>
-        <li>Control de asistencia</li>
-        <li>Vacaciones y permisos</li>
-        <li>Portal del empleado</li>
-        <li>Soporte por correo</li>
-      </ul>
-      <a href="contacto.html" class="btn-plan btn-plan-outline">Comenzar gratis &#8594;</a>
-    </div>
-    <div class="pricing-card popular">
-      <div class="popular-badge">&#11088; M&#225;s popular</div>
-      <h3>Business</h3>
-      <div class="price-desc-top">El favorito de las PyMEs</div>
-      <div class="price">$119<span>/mes</span></div>
-      <div class="price-sub">Hasta 50 empleados &#183; 5 admins</div>
-      <div class="pricing-divider"></div>
-      <ul class="pricing-features">
-        <li>Todo lo del plan Starter</li>
-        <li>N&#243;mina automatizada</li>
-        <li>Evaluaci&#243;n de desempe&#241;o</li>
-        <li>Capacitaci&#243;n y cursos</li>
-        <li>Reclutamiento</li>
-        <li>Reconocimientos</li>
-        <li>Soporte prioritario</li>
-      </ul>
-      <a href="contacto.html" class="btn-plan btn-plan-primary">Solicitar demo &#8594;</a>
-    </div>
-    <div class="pricing-card">
-      <h3>Pro</h3>
-      <div class="price-desc-top">Para empresas en crecimiento</div>
-      <div class="price">$249<span>/mes</span></div>
-      <div class="price-sub">Hasta 150 empleados &#183; admins ilimitados</div>
-      <div class="pricing-divider"></div>
-      <ul class="pricing-features">
-        <li>Todo lo del plan Business</li>
-        <li>Organigrama avanzado</li>
-        <li>Reportes personalizados</li>
-        <li>Importaci&#243;n masiva</li>
-        <li>API access</li>
-        <li>Gestor de cuenta dedicado</li>
-      </ul>
-      <a href="contacto.html" class="btn-plan btn-plan-outline">Contactar ventas &#8594;</a>
-    </div>
-    <div class="pricing-card">
-      <h3>Enterprise</h3>
-      <div class="price-desc-top">Grandes organizaciones</div>
-      <div class="price" style="font-size:1.8rem;letter-spacing:-0.5px">A medida</div>
-      <div class="price-sub">Empleados ilimitados &#183; SLA garantizado</div>
-      <div class="pricing-divider"></div>
-      <ul class="pricing-features">
-        <li>Todo lo del plan Pro</li>
-        <li>Onboarding personalizado</li>
-        <li>Integraci&#243;n con sistemas existentes</li>
-        <li>SLA 99.9% garantizado</li>
-        <li>Capacitaci&#243;n al equipo</li>
-        <li>Soporte 24/7</li>
-      </ul>
-      <a href="contacto.html" class="btn-plan btn-plan-outline">Hablar con ventas &#8594;</a>
-    </div>
-  </div>
-</section>
-
-<!-- &#9472;&#9472; CTA &#9472;&#9472; -->
-
-<!-- ── PORTAL FLEET ── -->
-<style>
-  #portal-fleet {
-    background: linear-gradient(180deg, #060B18 0%, #080d24 50%, #060B18 100%);
-    padding: 6rem 5%;
-    position: relative;
-    overflow: hidden;
-  }
-  #portal-fleet::before {
-    content: "";
-    position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(99,102,241,0.1) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 100%);
-    pointer-events: none;
-  }
-  .fleet-glow-r {
-    position: absolute; top: -5%; right: -5%;
-    width: 550px; height: 550px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .fleet-glow-l {
-    position: absolute; bottom: 0; left: -5%;
-    width: 400px; height: 400px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .fleet-inner {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 5rem; align-items: center;
-    position: relative; z-index: 1;
-  }
-  .fleet-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3);
-    color: #67e8f9; font-size: 0.75rem; font-weight: 700;
-    padding: 5px 14px; border-radius: 99px; margin-bottom: 1.25rem;
-    letter-spacing: 0.5px; text-transform: uppercase;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-title {
-    font-size: clamp(1.9rem, 3vw, 2.7rem);
-    font-weight: 900; color: #fff;
-    line-height: 1.13; letter-spacing: -1px;
-    margin-bottom: 1rem;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-title span {
-    background: linear-gradient(135deg, #67e8f9, #818cf8);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .fleet-desc {
-    font-size: 1rem; color: #94A3B8; line-height: 1.75; margin-bottom: 2rem;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-features {
-    list-style: none; display: flex; flex-direction: column; gap: 0.9rem;
-    margin-bottom: 2.2rem;
-  }
-  .fleet-features li {
-    display: flex; align-items: flex-start; gap: 0.75rem;
-    font-size: 0.925rem; color: #CBD5E1; line-height: 1.55;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-fi {
-    flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px;
-    background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; margin-top: 1px;
-  }
-  .fleet-price-box {
-    display: flex; align-items: center; gap: 16px;
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-    padding: 14px 20px; border-radius: 14px;
-    margin-bottom: 1.75rem;
-  }
-  .fleet-price-num {
-    font-size: 2rem; font-weight: 900; color: #fff;
-    font-family: 'Inter', system-ui, sans-serif; line-height: 1;
-  }
-  .fleet-price-unit {
-    font-size: 0.78rem; color: #67e8f9; line-height: 1.4;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-price-sep {
-    width: 1px; height: 36px; background: rgba(255,255,255,0.1);
-  }
-  .fleet-price-info {
-    font-size: 0.78rem; color: #94A3B8; line-height: 1.5;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-cta-row {
-    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-  }
-  .btn-fleet {
-    background: linear-gradient(135deg, #06B6D4 0%, #6366F1 100%);
-    color: #fff; padding: 0.8rem 1.8rem; border-radius: 10px;
-    font-size: 0.925rem; font-weight: 700; text-decoration: none;
-    transition: opacity .2s, transform .15s;
-    box-shadow: 0 0 28px rgba(6,182,212,0.25);
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .btn-fleet:hover { opacity: 0.88; transform: translateY(-2px); }
-  .btn-fleet-ghost {
-    color: #64748B; font-size: 0.875rem; font-weight: 500;
-    text-decoration: none; transition: color .2s;
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .btn-fleet-ghost:hover { color: #67e8f9; }
-
-  /* mockup card */
-  .fleet-card {
-    background: #0D1526; border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 18px; overflow: hidden;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(99,102,241,0.12),
-                inset 0 1px 0 rgba(255,255,255,0.05);
-  }
-  .fleet-card-bar {
-    background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding: 12px 16px; display: flex; align-items: center; gap: 10px;
-  }
-  .fcd { display: flex; gap: 5px; }
-  .fcd span { width: 10px; height: 10px; border-radius: 50%; }
-  .fleet-card-ttl {
-    flex: 1; text-align: center; font-size: 0.72rem; font-weight: 600;
-    color: #64748B; font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-card-body { padding: 14px; }
-
-  /* stats mini row */
-  .fc-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
-  .fc-stat {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 10px; padding: 10px; text-align: center;
-  }
-  .fc-stat-v { font-size: 1.25rem; font-weight: 800; line-height: 1; font-family: 'Inter', system-ui, sans-serif; }
-  .fc-stat-l { font-size: 0.62rem; color: #475569; margin-top: 2px; font-family: 'Inter', system-ui, sans-serif; }
-
-  /* asset rows */
-  .fc-assets { display: flex; flex-direction: column; gap: 6px; }
-  .fc-asset {
-    display: flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 8px; padding: 8px 11px;
-  }
-  .fc-asset-icon { font-size: 15px; flex-shrink: 0; }
-  .fc-asset-info { flex: 1; }
-  .fc-asset-name { font-size: 0.78rem; font-weight: 700; color: #E2E8F0; font-family: 'Inter', system-ui, sans-serif; }
-  .fc-asset-sub { font-size: 0.67rem; color: #475569; font-family: 'Inter', system-ui, sans-serif; }
-  .fc-badge {
-    font-size: 0.64rem; font-weight: 700; padding: 3px 8px;
-    border-radius: 6px; font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fc-b-activo    { background: rgba(16,185,129,0.15); color: #34D399; }
-  .fc-b-mant      { background: rgba(245,158,11,0.15);  color: #FCD34D; }
-  .fc-b-checkin   { background: rgba(99,102,241,0.15);  color: #A5B4FC; }
-
-  /* alert row */
-  .fc-alert {
-    margin-top: 10px; background: rgba(245,158,11,0.08);
-    border: 1px solid rgba(245,158,11,0.2); border-radius: 8px;
-    padding: 8px 12px; display: flex; align-items: center; gap: 8px;
-  }
-  .fc-alert-dot { width: 6px; height: 6px; border-radius: 50%; background: #FCD34D; flex-shrink: 0; }
-  .fc-alert-txt { font-size: 0.7rem; color: #FCD34D; font-family: 'Inter', system-ui, sans-serif; }
-
-  /* bottom stats */
-  .fleet-bottom {
-    max-width: 1200px; margin: 3.5rem auto 0;
-    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem;
-    position: relative; z-index: 1;
-  }
-  .fleet-bottom-card {
-    background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 16px; padding: 1.4rem 1.5rem;
-    transition: border-color .25s;
-  }
-  .fleet-bottom-card:hover { border-color: rgba(6,182,212,0.25); }
-  .fleet-bottom-card .fbc-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
-  .fleet-bottom-card h4 {
-    font-size: 0.875rem; font-weight: 700; color: #fff; margin-bottom: 4px;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .fleet-bottom-card p {
-    font-size: 0.78rem; color: #475569; line-height: 1.55;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  @media (max-width: 900px) {
-    .fleet-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .fleet-bottom { grid-template-columns: 1fr; gap: 1rem; }
-  }
-</style>
-
-<section id="portal-fleet">
-  <div class="fleet-glow-r"></div>
-  <div class="fleet-glow-l"></div>
-  <div class="fleet-inner">
-
-    <!-- LEFT -->
+<section class="bloque soft" id="calc"><div class="wrap">
+  <h2 class="serif"><span data-es="¿Cuánto tiempo pierde tu equipo de RH cada mes?" data-en="How much time does your HR team lose every month?">¿Cuánto tiempo pierde tu equipo de RH cada mes?</span></h2>
+  <div class="calc">
     <div>
-      <div class="fleet-tag">&#128664; Nuevo &#8212; Portal Fleet</div>
-      <h2 class="fleet-title">Gestiona tu flota<br/>sin <span>papeles ni excusas</span></h2>
-      <p class="fleet-desc">
-        Portal Fleet es nuestro m&#243;dulo de control de activos y veh&#237;culos. Registra cada veh&#237;culo, asigna conductores, documenta accidentes y programa mantenimientos &#8212; todo integrado con tu equipo de RH.
-      </p>
-      <ul class="fleet-features">
-        <li>
-          <span class="fleet-fi">&#128203;</span>
-          <span><strong style="color:#fff">Ficha t&#233;cnica completa</strong> &#8212; Marca, modelo, a&#241;o, placa, chasis y odómetro por cada activo.</span>
-        </li>
-        <li>
-          <span class="fleet-fi">&#9989;</span>
-          <span><strong style="color:#fff">Check-in / Check-out con checklist</strong> &#8212; Aceite, llantas, frenos, luces&#8230; verificado antes de cada uso con fotos.</span>
-        </li>
-        <li>
-          <span class="fleet-fi">&#128101;</span>
-          <span><strong style="color:#fff">Historial de uso por empleado</strong> &#8212; Saber qui&#233;n us&#243; qu&#233; veh&#237;culo, cu&#225;ndo y para qu&#233;.</span>
-        </li>
-        <li>
-          <span class="fleet-fi">&#128295;</span>
-          <span><strong style="color:#fff">Mantenimiento preventivo y correctivo</strong> &#8212; Programa servicios por fecha o por km; alertas autom&#225;ticas por email.</span>
-        </li>
-        <li>
-          <span class="fleet-fi">&#128680;</span>
-          <span><strong style="color:#fff">Reportes de accidentes</strong> &#8212; Documenta terceros, lesiones, da&#241;os, n&#250;mero de parte policial y revisi&#243;n interna.</span>
-        </li>
-      </ul>
-      <div class="fleet-price-box">
-        <div>
-          <div class="fleet-price-num">$12</div>
-          <div class="fleet-price-unit">por veh&#237;culo / mes</div>
-        </div>
-        <div class="fleet-price-sep"></div>
-        <div class="fleet-price-info">
-          Plan Pro desde <strong style="color:#fff">$19</strong> &middot; hasta 50 activos<br/>
-          Empresas grandes: precio a medida
-        </div>
-      </div>
-      <div class="fleet-cta-row">
-        <a href="/flotilla" class="btn-fleet">Ver Portal Fleet &#8594;</a>
-        <a href="contacto.html" class="btn-fleet-ghost">Solicitar demo &#10132;</a>
-      </div>
+      <label><span data-es="Empleados" data-en="Employees">Empleados</span> <span id="vEmp">50</span></label><input type="range" id="emp" min="5" max="500" value="50">
+      <label><span data-es="Solicitudes por empleado al mes" data-en="Requests per employee per month">Solicitudes por empleado al mes</span> <span id="vSol">3</span></label><input type="range" id="sol" min="1" max="10" value="3">
+      <label><span data-es="Minutos que toma cada una a mano" data-en="Minutes each one takes by hand">Minutos que toma cada una a mano</span> <span id="vMin">15</span></label><input type="range" id="min" min="5" max="45" value="15">
+      <label><span data-es="Costo por hora de RH" data-en="HR cost per hour">Costo por hora de RH</span> <span><select id="mon" style="font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 4px;margin-right:6px"><option value="RD$">RD$</option><option value="US$">US$</option></select><span id="vCos">400</span></span></label><input type="range" id="cos" min="150" max="1500" step="50" value="400">
+      <p class="hint"><span data-es="Estimado con tus datos. Supone que el sistema elimina ~70% del trabajo manual." data-en="Estimate based on your numbers. Assumes the system removes ~70% of the manual work.">Estimado con tus datos. Supone que el sistema elimina ~70% del trabajo manual.</span></p>
     </div>
-
-    <!-- RIGHT: mockup -->
-    <div>
-      <div class="fleet-card">
-        <div class="fleet-card-bar">
-          <div class="fcd">
-            <span style="background:#FF5F57"></span>
-            <span style="background:#FEBC2E"></span>
-            <span style="background:#28C840"></span>
-          </div>
-          <div class="fleet-card-ttl">Portal Fleet &#8212; Panel de activos</div>
-        </div>
-        <div class="fleet-card-body">
-          <div class="fc-stats">
-            <div class="fc-stat">
-              <div class="fc-stat-v" style="color:#34D399;">18</div>
-              <div class="fc-stat-l">Activos</div>
-            </div>
-            <div class="fc-stat">
-              <div class="fc-stat-v" style="color:#FCD34D;">3</div>
-              <div class="fc-stat-l">Mantenimiento</div>
-            </div>
-            <div class="fc-stat">
-              <div class="fc-stat-v" style="color:#A5B4FC;">7</div>
-              <div class="fc-stat-l">En uso ahora</div>
-            </div>
-          </div>
-          <div class="fc-assets">
-            <div class="fc-asset">
-              <div class="fc-asset-icon">&#128665;</div>
-              <div class="fc-asset-info">
-                <div class="fc-asset-name">Toyota Hilux &mdash; A-123456</div>
-                <div class="fc-asset-sub">Juan P&#233;rez &middot; Check-in 08:14 AM</div>
-              </div>
-              <span class="fc-badge fc-b-checkin">En uso</span>
-            </div>
-            <div class="fc-asset">
-              <div class="fc-asset-icon">&#128663;</div>
-              <div class="fc-asset-info">
-                <div class="fc-asset-name">Honda CR-V &mdash; B-789012</div>
-                <div class="fc-asset-sub">Disponible &middot; &#250;ltimo: ayer</div>
-              </div>
-              <span class="fc-badge fc-b-activo">Activo</span>
-            </div>
-            <div class="fc-asset">
-              <div class="fc-asset-icon">&#128665;</div>
-              <div class="fc-asset-info">
-                <div class="fc-asset-name">Ford F-150 &mdash; C-345678</div>
-                <div class="fc-asset-sub">Taller Mec&#225;nico Central</div>
-              </div>
-              <span class="fc-badge fc-b-mant">Mantenimiento</span>
-            </div>
-            <div class="fc-asset">
-              <div class="fc-asset-icon">&#128664;</div>
-              <div class="fc-asset-info">
-                <div class="fc-asset-name">Nissan Frontier &mdash; D-901234</div>
-                <div class="fc-asset-sub">Mar&#237;a L&#243;pez &middot; Ruta Sur</div>
-              </div>
-              <span class="fc-badge fc-b-checkin">En uso</span>
-            </div>
-          </div>
-          <div class="fc-alert">
-            <div class="fc-alert-dot"></div>
-            <div class="fc-alert-txt">&#9888; Ford F-150 tiene mantenimiento en 3 d&#237;as &mdash; Email enviado al taller</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- bottom cards -->
-  <div class="fleet-bottom">
-    <div class="fleet-bottom-card">
-      <div class="fbc-icon">&#9989;</div>
-      <h4>Checklist antes de cada salida</h4>
-      <p>Aceite, agua, llantas, frenos, luces, documentos&#8230; verificado y guardado con fotos antes de cada uso.</p>
-    </div>
-    <div class="fleet-bottom-card">
-      <div class="fbc-icon">&#128680;</div>
-      <h4>Accidentes documentados al instante</h4>
-      <p>Registro completo: da&#241;os, terceros, lesiones, parte policial. Email autom&#225;tico a seguros y gerencia.</p>
-    </div>
-    <div class="fleet-bottom-card">
-      <div class="fbc-icon">&#128295;</div>
-      <h4>Alertas de mantenimiento autom&#225;ticas</h4>
-      <p>El sistema avisa por email al mec&#225;nico y al gerente cuando un veh&#237;culo est&#225; pr&#243;ximo a su servicio.</p>
+    <div class="result">
+      <small><span data-es="Horas que recuperas al mes" data-en="Hours you get back each month">Horas que recuperas al mes</span></small>
+      <div class="big serif" id="horas" style="color:#fff">0</div>
+      <div class="split"><div><small><span data-es="Ahorro mensual" data-en="Monthly savings">Ahorro mensual</span></small><b id="mes">0</b></div><div><small><span data-es="Ahorro al año" data-en="Yearly savings">Ahorro al año</span></small><b id="ano">0</b></div></div>
     </div>
   </div>
-</section>
+</div></section>
 
-
-<section class="cta-banner">
-  <div class="cta-banner-glow"></div>
-  <div class="cta-banner-inner">
-    <h2>&#191;Listo para modernizar<br/>tu <span class="grad">gesti&#243;n de RH</span>?</h2>
-    <p>&#218;nete a las empresas dominicanas que ya usan Portal RH para gestionar su equipo con tecnolog&#237;a de vanguardia.</p>
-    <div class="cta-group">
-      <a href="contacto.html" class="btn-white">Solicitar demo gratuita</a>
-      <a href="contacto.html" class="btn-outline-white">Hablar con un asesor</a>
-    </div>
+<section class="bloque" id="precios"><div class="wrap">
+  <h2 class="serif"><span data-es="Precios claros" data-en="Clear pricing">Precios claros</span></h2>
+  <p class="lead"><span data-es="Pagas por el tamaño de tu empresa, en dólares (US$). Sin costos escondidos." data-en="You pay by company size, in US dollars. No hidden costs.">Pagas por el tamaño de tu empresa, en dólares (US$). Sin costos escondidos.</span></p>
+  <div class="plans">
+    <div class="plan"><div class="pn">Starter</div><div class="pr serif">US$49<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 15 empleados · 1 admin" data-en="Up to 15 employees · 1 admin">Hasta 15 empleados · 1 admin</span><br><span data-es="Implementación: US$99 (pago único)" data-en="Setup: US$99 (one-time)">Implementación: US$99 (pago único)</span></div><ul><li><span data-es="Gestión de empleados" data-en="Employee management">Gestión de empleados</span></li><li><span data-es="Control de asistencia" data-en="Attendance tracking">Control de asistencia</span></li><li><span data-es="Vacaciones y permisos" data-en="Time off and leave">Vacaciones y permisos</span></li><li><span data-es="Portal del empleado" data-en="Employee portal">Portal del empleado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Starter" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Business <span class="tag"><span data-es="Más popular" data-en="Most popular">Más popular</span></span></div><div class="pr serif">US$119<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 50 empleados · 5 admins" data-en="Up to 50 employees · 5 admins">Hasta 50 empleados · 5 admins</span><br><span data-es="Implementación: US$199 (pago único)" data-en="Setup: US$199 (one-time)">Implementación: US$199 (pago único)</span></div><ul><li><span data-es="Todo lo de Starter" data-en="Everything in Starter">Todo lo de Starter</span></li><li><span data-es="Nómina automatizada" data-en="Automated payroll">Nómina automatizada</span></li><li><span data-es="Reclutamiento" data-en="Recruiting">Reclutamiento</span></li><li><span data-es="Reconocimientos" data-en="Recognition">Reconocimientos</span></li></ul><a class="btn" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Business" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Pro</div><div class="pr serif">US$249<small><span data-es=" /mes" data-en=" /mo"> /mes</span></small></div><div class="ps"><span data-es="Hasta 150 empleados · admins ilimitados" data-en="Up to 150 employees · unlimited admins">Hasta 150 empleados · admins ilimitados</span><br><span data-es="Implementación: US$499 (pago único)" data-en="Setup: US$499 (one-time)">Implementación: US$499 (pago único)</span></div><ul><li><span data-es="Todo lo de Business" data-en="Everything in Business">Todo lo de Business</span></li><li><span data-es="Organigrama avanzado" data-en="Advanced org chart">Organigrama avanzado</span></li><li><span data-es="API access" data-en="API access">API access</span></li><li><span data-es="Gestor de cuenta dedicado" data-en="Dedicated account manager">Gestor de cuenta dedicado</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Pro" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div><div class="plan"><div class="pn">Enterprise</div><div class="pr serif"><span data-es="A medida" data-en="Custom">A medida</span></div><div class="ps"><span data-es="Empleados ilimitados · SLA garantizado" data-en="Unlimited employees · guaranteed SLA">Empleados ilimitados · SLA garantizado</span><br><span data-es="Implementación: a medida" data-en="Setup: custom">Implementación: a medida</span></div><ul><li><span data-es="Todo lo de Pro" data-en="Everything in Pro">Todo lo de Pro</span></li><li><span data-es="Integración con sistemas" data-en="System integrations">Integración con sistemas</span></li><li><span data-es="SLA 99.9% garantizado" data-en="99.9% SLA guaranteed">SLA 99.9% garantizado</span></li><li><span data-es="Soporte 24/7" data-en="24/7 support">Soporte 24/7</span></li></ul><a class="btn ghost" href="https://wa.me/18092995916?text=Hola%2C%20me%20interesa%20el%20plan%20Enterprise" target="_blank" rel="noopener"><span data-es="Solicitar demo" data-en="Request demo">Solicitar demo</span></a></div>
   </div>
-</section>
-
-<!-- &#9472;&#9472; FOOTER &#9472;&#9472; -->
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">
-        <img src="apple-touch-icon.png" alt="Portal RH" class="footer-brand-icon" />
-        <span>Portal<em>RH</em></span>
-      </div>
-      <p class="footer-desc">Sistema de Recursos Humanos en la nube para empresas dominicanas. Moderno, seguro y f&#225;cil de usar.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Producto</h4>
-      <a href="#modulos">M&#243;dulos</a>
-      <a href="#como-funciona">C&#243;mo funciona</a>
-      <a href="soluciones.html">Soluciones</a>
-      <a href="#precios">Precios</a>
-      <a href="contacto.html">Demo gratuita</a>
-    </div>
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="terminos.html">T&#233;rminos de uso</a>
-      <a href="seguridad.html">Seguridad</a>
-    </div>
-    <div class="footer-col">
-      <h4>Contacto</h4>
-      <a href="contacto.html">Solicitar demo</a>
-      <a href="mailto:hola@portal-hr.com">hola@portal-hr.com</a>
-      <a href="https://wa.me/18099152223">WhatsApp</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&#169; 2026 Portal RH. Todos los derechos reservados. Hecho en Rep&#250;blica Dominicana &#127465;&#127476;</p>
-    <div class="footer-badges">
-      <div class="footer-badge">&#128274; SSL</div>
-      <div class="footer-badge">&#127465;&#127476; Ley 172-13</div>
-      <div class="footer-badge">&#9729;&#65039; 99.9% uptime</div>
-    </div>
-  </div>
-</footer>
-
-
+  <p class="hint" style="font-size:14px;margin-top:20px"><span data-es="¿Buscas solo flotilla? Mira los &lt;a href=&quot;/flotilla/#precios&quot;&gt;precios de Portal Fleet&lt;/a&gt;." data-en="Only need fleet? See &lt;a href=&quot;/flotilla/#precios&quot;&gt;Portal Fleet pricing&lt;/a&gt;.">¿Buscas solo flotilla? Mira los <a href="/flotilla/#precios">precios de Portal Fleet</a>.</span></p>
+</div></section>
+<footer id="contacto"><div class="wrap">
+  <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
+  <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
+  <div class="fine"><span>© <span id="yr">2026</span> Portal RH · <a href="mailto:info@portal-hr.com" style="margin:0">info@portal-hr.com</a></span>
+  <span><a href="privacidad.html"><span data-es="Privacidad" data-en="Privacy">Privacidad</span></a><a href="terminos.html"><span data-es="Términos" data-en="Terms">Términos</span></a><a href="seguridad.html"><span data-es="Seguridad" data-en="Security">Seguridad</span></a></span></div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+(function(){var c=document.getElementById('carrusel');if(!c)return;var t=c.querySelectorAll('.tarjeta'),d=document.getElementById('dots'),i=0,timer;
+t.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Ejemplo '+(k+1));b.onclick=function(){go(k);restart();};d.appendChild(b);});
+function go(k){t[i].classList.remove('on');d.children[i].classList.remove('on');i=k;t[i].classList.add('on');d.children[i].classList.add('on');}
+function restart(){clearInterval(timer);timer=setInterval(function(){go((i+1)%t.length);},4000);}
+go(0);restart();c.onmouseenter=function(){clearInterval(timer)};c.onmouseleave=restart;})();
+(function(){var g=function(i){return document.getElementById(i)};if(!g('emp'))return;
+function calc(){var m=g('mon').value,usd=m==='US$';var c=g('cos');
+ if(usd&&+c.max!==60){c.min=3;c.max=60;c.step=1;c.value=8;} if(!usd&&+c.max!==1500){c.min=150;c.max=1500;c.step=50;c.value=400;}
+ var e=+g('emp').value,s=+g('sol').value,mi=+g('min').value,co=+c.value;
+ g('vEmp').textContent=e;g('vSol').textContent=s;g('vMin').textContent=mi;g('vCos').textContent=co;
+ var h=e*s*mi/60*0.7,f=function(n){return m+Math.round(n).toLocaleString('en-US')};
+ g('horas').textContent=Math.round(h);g('mes').textContent=f(h*co);g('ano').textContent=f(h*co*12);}
+['emp','sol','min','cos','mon'].forEach(function(k){g(k).oninput=calc;g(k).onchange=calc;});calc();})();
+</script>
 <script>
 (function(){
-  var total = 5;
-  var tabSets = [
-    ['Dashboard','Empleados','N\u00f3mina'],
-    ['Empleados','Asistencia','Vacaciones'],
-    ['N\u00f3mina','Historial','Reportes'],
-    ['Asistencia','Justificaciones','Reportes'],
-    ['Vacaciones','Permisos','Calendario']
-  ];
-  var cur = 0;
-  var timer;
-
-  function go(n){
-    document.getElementById('dscreen-'+cur).classList.remove('active');
-    document.querySelectorAll('.dash-dot')[cur].classList.remove('active');
-    cur = ((n % total) + total) % total;
-    document.getElementById('dscreen-'+cur).classList.add('active');
-    document.querySelectorAll('.dash-dot')[cur].classList.add('active');
-    var tabs = document.querySelectorAll('.dash-tab');
-    tabSets[cur].forEach(function(lbl,i){ if(tabs[i]) tabs[i].textContent = lbl; });
-    tabs.forEach(function(t,i){ t.classList.toggle('active', i===0); });
-    clearInterval(timer);
-    timer = setInterval(function(){ go(cur+1); }, 4500);
+  function apply(l){
+    document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
+    document.documentElement.lang=l;
+    var EN=['inicio','empleados','asistencia','reclutamiento','flotilla','tarjeta-login','tarjeta-asistencia','tarjeta-vacante'];
+    document.querySelectorAll('img').forEach(function(im){
+      var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
+      if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
+    });
+    var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
+    window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
+    if(window.onLang) window.onLang(l);
   }
-
-  window.goToScreen = go;
-  timer = setInterval(function(){ go(1); }, 4500);
+  var l='es'; try{l=localStorage.getItem('prh_lang')||'es';}catch(e){}
+  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1]; if(q) l=q;
+  window.toggleLang=function(){apply(window.LANG==='es'?'en':'es');};
+  apply(l);
 })();
 </script>
-</body>
-</html>
+</body></html>

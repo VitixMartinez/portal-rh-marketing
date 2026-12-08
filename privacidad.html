@@ -4,6 +4,10 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidad — Portal RH</title>
 <meta name="description" content="Privacidad — Portal RH">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Portal RH">
+<meta property="og:title" content="Política de Privacidad — Portal RH"><meta property="og:description" content="Privacidad — Portal RH">
+<meta property="og:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg">
 <link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 <style>
 :root{--ink:#121417;--muted:#5b616b;--line:#e4e4e0;--bg:#fff;--soft:#f4f4f1;--ok:#12805c;--warn:#b26a00}
@@ -252,11 +256,17 @@ nav .links a.on{color:var(--azul)}
   function apply(l){
     document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
     document.documentElement.lang=l;
+    var EN=['inicio','empleados','asistencia','reclutamiento','flotilla','tarjeta-login','tarjeta-asistencia','tarjeta-vacante'];
+    document.querySelectorAll('img').forEach(function(im){
+      var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
+      if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
+    });
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
   }
   var l='es'; try{l=localStorage.getItem('prh_lang')||'es';}catch(e){}
+  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1]; if(q) l=q;
   window.toggleLang=function(){apply(window.LANG==='es'?'en':'es');};
   apply(l);
 })();
