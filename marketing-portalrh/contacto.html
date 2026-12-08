@@ -4,6 +4,10 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto — Portal RH</title>
 <meta name="description" content="Solicita una demo gratuita de Portal RH.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Portal RH">
+<meta property="og:title" content="Contacto — Portal RH"><meta property="og:description" content="Solicita una demo gratuita de Portal RH.">
+<meta property="og:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.portal-hr.com/images/og-portal-rh.jpg">
 <link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 <style>
 :root{--ink:#121417;--muted:#5b616b;--line:#e4e4e0;--bg:#fff;--soft:#f4f4f1;--ok:#12805c;--warn:#b26a00}
@@ -99,6 +103,8 @@ nav .links a.on{color:var(--azul)}
 .carrusel{position:relative;aspect-ratio:1.6/1}
 .tarjeta{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s,transform .6s;pointer-events:none}
 .tarjeta.on{opacity:1;transform:none;pointer-events:auto}.tarjeta figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.paso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.paso .ic{font-size:22px;margin-bottom:6px}.paso h3{font-size:16px;color:#0F2A6B;margin-bottom:6px}.paso p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
 .dots{display:flex;gap:8px;margin-top:18px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--azul)}
 @media(max-width:900px){.fila,.fila.inv{grid-template-columns:1fr}.fila.inv .texto{order:0}.heroD h1{font-size:32px}}
 </style>
@@ -175,11 +181,17 @@ cf.addEventListener('submit',function(e){e.preventDefault();var b=document.getEl
   function apply(l){
     document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
     document.documentElement.lang=l;
+    var EN=['inicio','empleados','asistencia','reclutamiento','flotilla','tarjeta-login','tarjeta-asistencia','tarjeta-vacante'];
+    document.querySelectorAll('img').forEach(function(im){
+      var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
+      if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
+    });
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
   }
   var l='es'; try{l=localStorage.getItem('prh_lang')||'es';}catch(e){}
+  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1]; if(q) l=q;
   window.toggleLang=function(){apply(window.LANG==='es'?'en':'es');};
   apply(l);
 })();
