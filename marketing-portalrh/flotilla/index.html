@@ -115,7 +115,7 @@ nav .links a.on{color:var(--azul)}
   <div class="links"><a href="/"><span data-es="Inicio" data-en="Home">Inicio</span></a><a href="/soluciones.html"><span data-es="Soluciones" data-en="Solutions">Soluciones</span></a><a href="/flotilla/" class="on"><span data-es="Flotilla" data-en="Fleet">Flotilla</span></a><a href="/contacto.html"><span data-es="Contacto" data-en="Contact">Contacto</span></a></div>
   <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
   <a class="btn" href="contacto.html"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
-</nav></div>
+</nav></div><div id="marbBar" style="background:#0B4A3F;color:#fff"><div class="wrap" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:15px"><span style="flex:1;min-width:240px">🏷️ <b><span data-es="Marbete 2026-2027:" data-en="Registration 2026-2027:">Marbete 2026-2027:</span></b> <span data-es="calcula y controla el de toda tu flotilla, gratis. Vence el 31 de enero." data-en="calculate and track it for your whole fleet, free. Due January 31.">calcula y controla el de toda tu flotilla, gratis. Vence el 31 de enero.</span></span><a href="../marbetes/" style="background:#fff;color:#0B4A3F;font-weight:700;padding:8px 16px;border-radius:6px;text-decoration:none;white-space:nowrap"><span data-es="Ver cómo" data-en="See how">Ver cómo</span> →</a><button onclick="document.getElementById('marbBar').remove()" aria-label="Cerrar" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;opacity:.7">×</button></div></div><script>if(new Date()>=new Date("2027-02-01T04:00:00Z")){var _mb=document.getElementById("marbBar");if(_mb)_mb.remove();}</script>
 <div class="wrap" style="padding-top:72px">
   <span class="eyebrow">Portal Fleet</span>
   <h1 class="serif ph1" style="max-width:860px"><span data-es="Tus vehículos, en orden. Sin libretas ni grupos de WhatsApp." data-en="Your vehicles, in order. No notebooks or WhatsApp groups.">Tus vehículos, en orden. Sin libretas ni grupos de WhatsApp.</span></h1>
@@ -159,7 +159,7 @@ nav .links a.on{color:var(--azul)}
       var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
       if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
     });
-    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){a.href='https://app.portal-hr.com/registro?lang='+l;});
+    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
