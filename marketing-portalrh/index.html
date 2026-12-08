@@ -223,6 +223,11 @@ function calc(){var m=g('mon').value,usd=m==='US$';var c=g('cos');
   function apply(l){
     document.querySelectorAll('[data-es]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+l);});
     document.documentElement.lang=l;
+    var EN=['inicio','empleados','asistencia','reclutamiento','flotilla','tarjeta-login','tarjeta-asistencia','tarjeta-vacante'];
+    document.querySelectorAll('img').forEach(function(im){
+      var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
+      if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
+    });
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
