@@ -170,7 +170,20 @@ nav .links a.on{color:var(--azul)}
 #contactForm .fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 </style>
 <script>
-(function(){var m=location.search.match(/[?&]plan=([^&]+)/);if(m)document.getElementById('planField').value=decodeURIComponent(m[1]);})();
+(function(){
+  var q=new URLSearchParams(location.search), f=document.getElementById('contactForm');
+  if(q.get('plan'))document.getElementById('planField').value=q.get('plan');
+  ['nombre','apellido','email','empresa'].forEach(function(k){var v=q.get(k);var el=document.getElementById(k);if(v&&el)el.value=v;});
+  function hid(n,v){if(!v)return;var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i);}
+  hid('portal',q.get('portal'));hid('funcion',q.get('funcion'));
+  if(q.get('plan')==='Activar Portal Fleet'){
+    var en=q.get('lang')==='en';
+    var t=document.querySelector('.card h2');if(t)t.textContent=en?'Activate Portal Fleet':'Activar Portal Fleet';
+    var msg=document.getElementById('mensaje');
+    if(msg&&!msg.value)msg.value=(en?'I want to activate Portal Fleet':'Quiero activar Portal Fleet')+(q.get('funcion')?(en?' (interested in: ':' (me interesa: ')+q.get('funcion')+')':'')+(q.get('portal')?' — '+q.get('portal'):'')+'.';
+    var sj=f.querySelector('input[name=subject]');if(sj)sj.value='Solicitud de activación — Portal Fleet'+(q.get('empresa')?' — '+q.get('empresa'):'');
+  }
+})();
 var cf=document.getElementById('contactForm');
 cf.addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('sendBtn');b.disabled=true;
  document.getElementById('formErr').style.display='none';
