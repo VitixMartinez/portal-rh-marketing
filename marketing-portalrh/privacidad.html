@@ -130,7 +130,7 @@ nav .links a.on{color:var(--azul)}
   <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
   <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
 </nav></div>
-<div class="wrap"><div class="legal-hero">
+<div class="wrap"><div class="lg-es"><div class="legal-hero">
   <p class="breadcrumb"><a href="index.html">Inicio</a> / Política de Privacidad</p>
   <h1>Política de Privacidad</h1>
   <p>Última actualización: 20 de marzo de 2026</p>
@@ -242,7 +242,103 @@ nav .links a.on{color:var(--azul)}
 
 </div>
 
+</div><div class="lg-en" hidden><div class="legal-hero">
+  <p class="breadcrumb"><a href="index.html">Home</a> / Privacy Policy</p>
+  <h1>Privacy Policy</h1>
+  <p>Last updated: March 20, 2026</p>
 </div>
+<div class="legal-body">
+  <div class="legal-note">
+    At Portal RH we take the privacy of your employees' data very seriously. This policy explains what data we collect, how we use it and how we protect it.
+  </div>
+  <h2>1. Who we are</h2>
+  <p>Portal RH is a SaaS human resources management platform operated from the Dominican Republic. We act as a <strong>data processor</strong> on behalf of our customer companies, which are the controllers of their employees' data.</p>
+  <p>For privacy inquiries: <a href="mailto:info@portal-hr.com">info@portal-hr.com</a></p>
+  <h2>2. Data we collect</h2>
+  <p>We collect only the data needed to provide the service:</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Data</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Employee data</td>
+        <td>Name, email, phone, job title, department, start date</td>
+        <td>Managing the employee's digital file</td>
+      </tr>
+      <tr>
+        <td>Attendance data</td>
+        <td>Clock-in/clock-out records, location (if applicable)</td>
+        <td>Attendance control and reports</td>
+      </tr>
+      <tr>
+        <td>Payroll data</td>
+        <td>Salary, deductions, bank account (optional)</td>
+        <td>Payroll processing</td>
+      </tr>
+      <tr>
+        <td>Account data</td>
+        <td>Administrator email, encrypted password, access logs</td>
+        <td>Authentication and account security</td>
+      </tr>
+      <tr>
+        <td>Technical data</td>
+        <td>IP address, browser type, activity on the platform</td>
+        <td>Security, diagnostics and service improvement</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>3. How we use the data</h2>
+  <p>The data is used exclusively to:</p>
+  <ul>
+    <li>Provide the features contracted by the customer company.</li>
+    <li>Send transactional notifications (request confirmations, system alerts).</li>
+    <li>Diagnose and resolve technical issues.</li>
+    <li>Improve the platform in an aggregated and anonymized way.</li>
+  </ul>
+  <p>We do not use employee data for advertising or commercial profiling, and we never sell it to third parties under any circumstance.</p>
+  <h2>4. Sharing data with third parties</h2>
+  <p>Portal RH uses the following trusted providers to operate the service:</p>
+  <ul>
+    <li><strong>Vercel</strong> — hosting infrastructure and CDN (servers in the US/Europe).</li>
+    <li><strong>Neon / Supabase</strong> — cloud PostgreSQL database.</li>
+    <li><strong>Resend</strong> — transactional email delivery.</li>
+  </ul>
+  <p>All providers are bound by data processing agreements and comply with international security standards. We do not share data with any other third party.</p>
+  <h2>5. Data retention</h2>
+  <p>Employee data is kept while the subscription is active. After the service is canceled, the data remains available for export for 30 days and is then permanently deleted from all our systems.</p>
+  <h2>6. Data subject rights</h2>
+  <p>Employees whose data is managed in Portal RH have the right to:</p>
+  <ul>
+    <li><strong>Access</strong> — know what data has been recorded about them.</li>
+    <li><strong>Rectification</strong> — correct inaccurate data.</li>
+    <li><strong>Erasure</strong> — request the deletion of their data.</li>
+    <li><strong>Portability</strong> — receive their data in an exportable format.</li>
+  </ul>
+  <p>These requests should be made through the company's HR administrator. For direct requests, write to us at <a href="mailto:info@portal-hr.com">info@portal-hr.com</a>.</p>
+  <h2>7. Security</h2>
+  <p>We implement technical and organizational measures to protect the data:</p>
+  <ul>
+    <li>Encrypted transmission with TLS 1.2+ for all communications.</li>
+    <li>Passwords stored with bcrypt hashing (never in plain text).</li>
+    <li>Restricted and audited access to production.</li>
+    <li>Automatic daily backups with 30-day retention.</li>
+  </ul>
+  <p>For more technical details, see our <a href="seguridad.html">Security page</a>.</p>
+  <h2>8. Cookies</h2>
+  <p>Portal RH uses only essential cookies for the user session to work (authentication). We do not use tracking cookies, third-party analytics or behavioral advertising on the platform.</p>
+  <h2>9. International transfers</h2>
+  <p>Some of our providers operate on servers outside the Dominican Republic. In those cases, we ensure the transfer is made under adequate safeguards (standard contractual clauses or equivalent certifications).</p>
+  <h2>10. Changes to this policy</h2>
+  <p>We may update this policy from time to time. In the event of significant changes, we will notify the account administrator by email at least 15 days in advance.</p>
+  <h2>11. Contact</h2>
+  <p>For any privacy question or to exercise your rights: <a href="mailto:info@portal-hr.com">info@portal-hr.com</a></p>
+</div>
+</div></div><script>window.onLang=function(l){document.querySelectorAll(".lg-es").forEach(function(e){e.hidden=l==="en";});document.querySelectorAll(".lg-en").forEach(function(e){e.hidden=l!=="en";});};</script>
 <footer id="contacto"><div class="wrap">
   <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
   <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
@@ -261,6 +357,7 @@ nav .links a.on{color:var(--azul)}
       var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
       if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
     });
+    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);

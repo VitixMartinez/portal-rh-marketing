@@ -130,7 +130,7 @@ nav .links a.on{color:var(--azul)}
   <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
   <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
 </nav></div>
-<div class="wrap"><div class="legal-hero">
+<div class="wrap"><div class="lg-es"><div class="legal-hero">
   <p class="breadcrumb"><a href="index.html">Inicio</a> / Seguridad</p>
   <h1>Seguridad</h1>
   <p>Cómo protegemos los datos de tu empresa y tus empleados</p>
@@ -216,7 +216,82 @@ nav .links a.on{color:var(--azul)}
 
 </div>
 
+</div><div class="lg-en" hidden><div class="legal-hero">
+  <p class="breadcrumb"><a href="index.html">Home</a> / Security</p>
+  <h1>Security</h1>
+  <p>How we protect your company’s and your employees’ data</p>
 </div>
+<div class="legal-body">
+  <p>At Portal RH, security is not an optional feature — it is the foundation of everything we build. Below are the measures we take to protect your organization’s information.</p>
+  <div class="security-cards">
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3>Encryption in transit</h3>
+      <p>All communications use TLS 1.2 or higher. No data travels unencrypted.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+      </div>
+      <h3>Encryption at rest</h3>
+      <p>The database and backups are encrypted on disk with AES-256.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Isolation per company</h3>
+      <p>Each company runs on its own subdomain with fully isolated data.</p>
+    </div>
+    <div class="security-card">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </div>
+      <h3>Automatic backups</h3>
+      <p>Automatic daily backups with 30-day retention and tested restores.</p>
+    </div>
+  </div>
+  <h2>Authentication and access control</h2>
+  <p>Portal RH enforces strict controls over who can access each resource:</p>
+  <ul>
+    <li>Passwords are stored with <strong>bcrypt</strong> hashing — never in plain text.</li>
+    <li>Sessions expire automatically after a period of inactivity.</li>
+    <li>The system applies <strong>role-based access control</strong> (RBAC): administrator, supervisor and employee, each with different permissions.</li>
+    <li>Each company can only see and work with its own data — it is technically impossible to access another organization’s data.</li>
+  </ul>
+  <h2>Infrastructure and availability</h2>
+  <p>Portal RH is hosted on enterprise-grade cloud infrastructure:</p>
+  <ul>
+    <li><strong>Vercel</strong> for the frontend and API — global CDN, auto-scaling, DDoS protection included.</li>
+    <li><strong>Managed PostgreSQL</strong> with high availability and automatic replicas.</li>
+    <li>Operating system and dependency security updates applied regularly.</li>
+    <li>Availability target: <strong>99.9% monthly</strong>.</li>
+  </ul>
+  <h2>Internal access management</h2>
+  <p>The Portal RH team’s access to production systems is:</p>
+  <ul>
+    <li>Restricted to the minimum necessary staff (principle of least privilege).</li>
+    <li>Audited with activity logs.</li>
+    <li>Protected with multi-factor authentication (MFA) on all administrative accounts.</li>
+  </ul>
+  <p>No team member accesses customer data without an explicit, authorized support request.</p>
+  <h2>Transactional email</h2>
+  <p>Emails sent from Portal RH (notifications, approvals, alerts) use the <strong>Resend</strong> service with a verified domain and active SPF, DKIM and DMARC records, which ensures authenticity and reduces the risk of spoofing.</p>
+  <h2>Shared responsibility</h2>
+  <p>Security is a shared responsibility. Portal RH protects the infrastructure and data in transit and at rest. In turn, the customer company is responsible for:</p>
+  <ul>
+    <li>Keeping passwords secure and not sharing them.</li>
+    <li>Deactivating accounts of employees who leave the organization.</li>
+    <li>Reporting suspicious access or security incidents promptly.</li>
+  </ul>
+  <div class="report-box">
+    <h3>Report a vulnerability</h3>
+    <p>If you find a security issue in Portal RH, please report it responsibly by writing to <a href="mailto:info@portal-hr.com">info@portal-hr.com</a>. We commit to responding within 48 business hours and to publicly acknowledging responsible disclosures.</p>
+  </div>
+</div>
+</div></div><script>window.onLang=function(l){document.querySelectorAll(".lg-es").forEach(function(e){e.hidden=l==="en";});document.querySelectorAll(".lg-en").forEach(function(e){e.hidden=l!=="en";});};</script>
 <footer id="contacto"><div class="wrap">
   <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
   <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
@@ -235,6 +310,7 @@ nav .links a.on{color:var(--azul)}
       var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
       if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
     });
+    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);

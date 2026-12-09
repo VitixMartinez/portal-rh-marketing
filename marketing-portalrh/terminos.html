@@ -130,7 +130,7 @@ nav .links a.on{color:var(--azul)}
   <div class="navr"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
   <a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener"><span data-es="Pedir demo" data-en="Request demo">Pedir demo</span></a></div>
 </nav></div>
-<div class="wrap"><div class="legal-hero">
+<div class="wrap"><div class="lg-es"><div class="legal-hero">
   <p class="breadcrumb"><a href="index.html">Inicio</a> / Términos de Uso</p>
   <h1>Términos de Uso</h1>
   <p>Última actualización: 20 de marzo de 2026</p>
@@ -186,7 +186,47 @@ nav .links a.on{color:var(--azul)}
 
 </div>
 
+</div><div class="lg-en" hidden><div class="legal-hero">
+  <p class="breadcrumb"><a href="index.html">Home</a> / Terms of Use</p>
+  <h1>Terms of Use</h1>
+  <p>Last updated: March 20, 2026</p>
 </div>
+<div class="legal-body">
+  <div class="legal-note">
+    By accessing or using Portal RH, you accept these Terms of Use in full. If you disagree with any part, please do not use the platform.
+  </div>
+  <h2>1. Description of the service</h2>
+  <p>Portal RH is a cloud-based human resources management platform that provides tools to manage employees, attendance, time off, payroll, training and performance. The service is provided under a monthly subscription model (SaaS) and is accessed through a custom subdomain for each company.</p>
+  <h2>2. Permitted use</h2>
+  <p>The customer may use Portal RH solely to manage the human resources of its own organization. The following is expressly prohibited:</p>
+  <ul>
+    <li>Reselling, sublicensing or redistributing access to the platform to third parties.</li>
+    <li>Using the system for illegal or fraudulent activities, or activities that violate third-party rights.</li>
+    <li>Reverse engineering, decompiling or attempting to extract the source code.</li>
+    <li>Uploading malicious content, spam or employee data from third-party companies without authorization.</li>
+  </ul>
+  <h2>3. User accounts</h2>
+  <p>The customer is responsible for keeping the access credentials of all users under its account confidential. Any activity performed from a registered account is the customer's responsibility. In case of unauthorized use, the customer must notify us immediately at <a href="mailto:info@portal-hr.com">info@portal-hr.com</a>.</p>
+  <h2>4. Subscription and payments</h2>
+  <p>Portal RH plans are billed monthly based on the number of active employees on the platform. The price per additional employee beyond the contracted plan is shown on the pricing page. Payments are non-refundable except in the cases described in our cancellation policy. Non-payment may result in temporary suspension of the account.</p>
+  <h2>5. Data and information</h2>
+  <p>The data entered into Portal RH is the exclusive property of the customer. Portal RH acts as a data processor under the customer's instructions. We do not sell or share employee data with third parties. For more details, see our <a href="privacidad.html">Privacy Policy</a>.</p>
+  <h2>6. Availability and support</h2>
+  <p>Portal RH commits to maintaining 99.9% monthly availability. Scheduled maintenance will be announced at least 48 hours in advance. Technical support is available by email and WhatsApp during business hours (Monday to Friday, 8:00 AM – 6:00 PM, Dominican Republic time).</p>
+  <h2>7. Intellectual property</h2>
+  <p>All software, design, brand and content of Portal RH are the property of its creators and are protected by applicable intellectual property laws. The customer acquires no ownership rights over the platform, only a limited, non-exclusive and non-transferable license to use it while its subscription remains active.</p>
+  <h2>8. Limitation of liability</h2>
+  <p>Portal RH is not liable for indirect losses, lost profits or damages arising from service interruptions beyond our control (force majeure, failures of third-party providers, etc.). Portal RH's maximum liability under any circumstance is limited to the amount paid by the customer in the last 3 months of service.</p>
+  <h2>9. Cancellation</h2>
+  <p>The customer may cancel its subscription at any time. Upon cancellation, access to the platform remains active until the end of the billed period. The customer's data will be available for export for 30 days after cancellation and will then be permanently deleted.</p>
+  <h2>10. Changes to these terms</h2>
+  <p>We reserve the right to update these Terms of Use. In the event of material changes, the account administrator will be notified by email at least 15 days in advance. Continued use of the platform after that period constitutes acceptance of the new terms.</p>
+  <h2>11. Governing law</h2>
+  <p>These terms are governed by the laws of the Dominican Republic. Any dispute will be submitted to the jurisdiction of the competent courts of Santo Domingo, D.N.</p>
+  <h2>12. Contact</h2>
+  <p>For questions about these terms, write to us at <a href="mailto:info@portal-hr.com">info@portal-hr.com</a> or visit our <a href="contacto.html">contact page</a>.</p>
+</div>
+</div></div><script>window.onLang=function(l){document.querySelectorAll(".lg-es").forEach(function(e){e.hidden=l==="en";});document.querySelectorAll(".lg-en").forEach(function(e){e.hidden=l!=="en";});};</script>
 <footer id="contacto"><div class="wrap">
   <div class="final"><h2 class="serif"><span data-es="Te lo enseñamos en 20 minutos." data-en="We’ll show you in 20 minutes.">Te lo enseñamos en 20 minutos.</span></h2>
   <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/18092995916?text=" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+18092995916">+1 (809) 299-5916</a></div></div>
@@ -205,6 +245,7 @@ nav .links a.on{color:var(--azul)}
       var s=im.getAttribute('src')||''; var m=s.match(/^(.*images\/app\/)([a-z-]+?)(-en)?\.jpg$/);
       if(m && EN.indexOf(m[2])>=0) im.setAttribute('src', m[1]+m[2]+(l==='en'?'-en':'')+'.jpg');
     });
+    document.querySelectorAll('a[href*="app.portal-hr.com/registro"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});
     var b=document.getElementById('langBtn'); if(b) b.textContent=l==='es'?'EN':'ES';
     window.LANG=l; try{localStorage.setItem('prh_lang',l);}catch(e){}
     if(window.onLang) window.onLang(l);
